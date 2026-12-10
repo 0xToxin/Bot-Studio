@@ -6,6 +6,18 @@ A plugin for the Hermes Desktop app. Everything runs locally: no AI image servic
 
 ![Bot Studio editor](docs/images/01-editor.png)
 
+## Demo
+
+[Watch the final launch video — 22.4 seconds, with English narration, music and captions](docs/media/bot-studio-launch.mp4).
+
+The short animation below is a separate, silent 3.6-second Generate random preview, not the launch video:
+
+![Generate random preview](docs/media/generate-random.gif)
+
+Music: "Inspired" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0
+
+Music credit applies to the launch video. [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/). The source music is used as background beneath narration in the edited launch video. The music is not covered by this repository's MIT license.
+
 ## Features
 
 - **3D editor** with 8 shapes, 4 materials (clear jelly, painted wood, silicone, satin metal), 24 colors plus custom HEX, 3 eye styles, and 5 antennas.
