@@ -1,7 +1,11 @@
 // Bot Studio host adapter. The 3D editor is sandboxed; only this adapter owns SDK access.
+// Single tunable top inset: keeps the sandboxed editor below Hermes Desktop's title-bar drag band (--portal-chat-bar-height is 3rem / 48px in portal shell).
+const TITLEBAR_INSET='var(--portal-chat-bar-height, 48px)';
 function installStudio(ctx){
- const views=new Map(),sprites=new Map(),nodes=new Map(),waiters=new Map(),moods=new Map(),sessions=new Map(),seenBusy=new Map();let disposed=false,roster=[],core,ready,observer,style,loop;
+ const views=new Map(),sprites=new Map(),nodes=new Map(),waiters=new Map();let disposed=false,roster=[],core,ready,observer,style,loop;
  const profileKey=o=>ownerKey({connectionId:o.connectionId||'local',profile:o.profile});
+ const tracker=createMoodTracker({profileKey,hasSprite:key=>sprites.has(key)});
+ const reducedMotionQuery=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null;
  const files={async read(path){const r=await ctx.files.readText('data',path);if(r.ok)return r.text;if(r.error==='not-found')return null;throw Error(r.message||'Could not read Bot Studio storage.')},async write(path,text){const r=await ctx.files.writeText('data',path,text);if(!r.ok)throw Error(r.message||'Could not write Bot Studio storage.')}};
  async function readRoster(){const result=await host.agents();if(!Array.isArray(result?.agents))throw Error('The agent roster is unavailable in this Desktop build.');roster=result.agents.filter(a=>a.profile&&a.connectionId).map(a=>({connectionId:a.connectionId,profile:a.profile,targetProfile:a.targetProfile||a.profile,mode:a.connectionKind==='local'?'local':'remote',label:a.title||a.label||a.handle||a.profile,connectionLabel:a.connectionLabel||a.connectionId}));return roster;}
  async function snapshot(owner){
@@ -14,7 +18,7 @@ function installStudio(ctx){
  function send(view,type,payload,requestId){if(!disposed&&view.frame.contentWindow)view.frame.contentWindow.postMessage({scope:'bot-studio',channel:view.channel,type,payload,requestId},'*')}
  function statusPayload(){const s=core.view();return {...s,assignments:s.assignments.map(({original,...a})=>a),agents:roster}}
  function broadcast(){for(const v of views.values())send(v,'state',statusPayload())}
- async function decode(url){const image=new Image();image.src=url;await image.decode();return image}
+ async function decode(url){return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(Error('Could not decode sprite image.'));image.src=url;})}
  function safePhoto(src){return typeof src==='string'&&/^data:image\/(png|webp|gif|jpe?g);base64,/i.test(src)&&!src.includes('#bot-studio-')}
  function bindTargets(records=[]){
   for(const record of records){if(record.type==='attributes'&&record.attributeName==='src'){const src=record.target.getAttribute('src');const pending=waiters.get(src);if(pending&&safePhoto(record.oldValue))pending.originalImage=record.oldValue;}}
@@ -30,32 +34,30 @@ function installStudio(ctx){
  const intersection=new IntersectionObserver(entries=>{for(const e of entries){const n=nodes.get(e.target);if(n)n.visible=e.isIntersecting;}loop?.wake()});
  function clearNodes(key){for(const [slot,node]of nodes){if(node.key!==key)continue;intersection.unobserve(slot);node.canvas.remove();slot.classList.remove('bot-studio-owned-avatar');nodes.delete(slot)}}
  async function activate(owner,asset){
-  const key=profileKey(owner),loaded={};for(const mode of ['idle','thinking','happy']){const a=asset.states[mode],image=await decode(a.url);if(image.naturalWidth!==a.columns*a.cell||image.naturalHeight!==Math.ceil(a.frames/a.columns)*a.cell)throw Error('Invalid '+mode+' sprite dimensions.');loaded[mode]={...a,image};}
+  const key=profileKey(owner),loaded={},modes=['idle','thinking','happy'];if(asset.states?.frustrated)modes.push('frustrated');
+  for(const mode of modes){const a=asset.states[mode],image=await decode(a.url);if(image.naturalWidth!==a.columns*a.cell||image.naturalHeight!==Math.ceil(a.frames/a.columns)*a.cell)throw Error('Invalid '+mode+' sprite dimensions.');loaded[mode]={...a,image};}
   const marker=asset.poster+'#bot-studio-'+encodeURIComponent(key)+'-'+asset.id;
   const pending={originalImage:null};waiters.set(marker,pending);clearNodes(key);sprites.set(key,{key,owner,asset,loaded,marker});
   setPortalAgentAvatar(owner.profile,{image:marker},owner.connectionId);bindTargets();loop?.wake();
   await new Promise(resolve=>ctx.setTimeout(resolve,200));waiters.delete(marker);return {originalImage:pending.originalImage};
  }
- async function restore(owner,original){const key=profileKey(owner);clearNodes(key);sprites.delete(key);moods.delete(key);setPortalAgentAvatar(owner.profile,{image:original?.image||null},owner.connectionId);}
- function mood(key){let m=moods.get(key);if(!m){m={mode:'idle',since:performance.now(),working:new Set(),worked:new Set(),settled:new Set(),happyUntil:0};moods.set(key,m)}return m}
- function refreshMood(key){const m=mood(key),now=performance.now(),next=m.working.size?'thinking':m.happyUntil>now?'happy':'idle';if(next!==m.mode){m.mode=next;m.since=now}return m}
+ async function restore(owner,original){const key=profileKey(owner);clearNodes(key);sprites.delete(key);tracker.clear(key);setPortalAgentAvatar(owner.profile,{image:original?.image||null},owner.connectionId);}
  function syncBusy(){
-  const owner=host.state.focusedSessionOwner.get(),id=host.state.focusedSessionId.get(),busy=host.state.busy.get();
-  if(owner&&id){const key=profileKey(owner);sessions.set(id,key);if(sprites.has(key)){const m=mood(key),was=seenBusy.get(id);if(busy&&!was){m.settled.delete(id);m.working.add(id);m.worked.add(id);m.happyUntil=0;}else if(!busy){m.working.delete(id)}seenBusy.set(id,busy);refreshMood(key)}}
-  const all=host.state.busyBySession.get();for(const [sid,key]of sessions){if(!sprites.has(key)||!Object.hasOwn(all,sid))continue;const m=mood(key),b=all[sid],was=seenBusy.get(sid);if(b&&!was){m.settled.delete(sid);m.working.add(sid);m.worked.add(sid);m.happyUntil=0;}else if(!b)m.working.delete(sid);seenBusy.set(sid,b);refreshMood(key)}loop?.wake();
+  tracker.syncBusy({focusedOwner:host.state.focusedSessionOwner?.get?.(),focusedSessionId:host.state.focusedSessionId?.get?.(),busy:host.state.busy?.get?.(),awaitingResponse:host.state.awaitingResponse?.get?.(),busyBySession:host.state.busyBySession?.get?.()});
+  loop?.wake();
  }
- function terminal(event){
-  if(event.replayed||!event.session_id)return;const id=event.session_id;
-  let key;if(event.profile){key=profileKey({connectionId:event.connectionId||'local',profile:event.profile});}else key=sessions.get(id);
-  if(!key||!sprites.has(key))return;const m=mood(key);if(!m.worked.delete(id))return;m.working.delete(id);m.settled.add(id);const p=event.payload||{},failed=event.type==='error'||p.error||p.error_surface||p.failure_reason||p.cancelled||p.canceled||p.interrupted||/fail|error|cancel|abort|interrupt/i.test(p.status||'');if(!failed&&!m.working.size)m.happyUntil=performance.now()+1600;else m.happyUntil=0;refreshMood(key);loop?.wake();
- }
- function startEvent(event){if(event.replayed||!event.session_id||!event.profile)return;const key=profileKey({connectionId:event.connectionId||'local',profile:event.profile});if(!sprites.has(key))return;sessions.set(event.session_id,key);const m=mood(key);if(m.settled.has(event.session_id))return;m.working.add(event.session_id);m.worked.add(event.session_id);m.happyUntil=0;refreshMood(key);loop?.wake()}
+ function terminal(event){tracker.terminal(event);loop?.wake()}
+ function startEvent(event){tracker.startEvent(event);loop?.wake()}
  function draw(now){
   for(const view of views.values()){if(view.visible)send(view,'tick',null)}
+  const reduced=Boolean(reducedMotionQuery?.matches);
   for(const node of nodes.values()){
-   if(!node.visible||!node.slot.isConnected)continue;const sprite=sprites.get(node.key);if(!sprite)continue;const m=refreshMood(node.key),a=sprite.loaded[m.mode],elapsed=(now-m.since)/1000,raw=Math.floor(elapsed*a.fps),frame=a.loop?raw%a.frames:Math.min(a.frames-1,raw),x=frame%a.columns*a.cell,y=Math.floor(frame/a.columns)*a.cell;
-   if(node.canvas.dataset.state!==m.mode)node.canvas.dataset.state=m.mode;
-   const c=node.canvas.getContext('2d');c.clearRect(0,0,128,128);c.drawImage(a.image,x,y,a.cell,a.cell,0,0,128,128);
+   if(!node.visible||!node.slot.isConnected)continue;const sprite=sprites.get(node.key);if(!sprite)continue;const m=tracker.refresh(node.key,now),resolved=resolveSpriteFrame(sprite.loaded,m,now,reduced);if(!resolved)continue;
+   const a=resolved.atlas,frame=resolved.frame,x=frame%a.columns*a.cell,y=Math.floor(frame/a.columns)*a.cell;
+   const isPixel=sprite.asset.config?.style==='pixel';
+   if(node.canvas.dataset.state!==resolved.mode)node.canvas.dataset.state=resolved.mode;
+   node.canvas.style.imageRendering=isPixel?'pixelated':'';
+   const c=node.canvas.getContext('2d');c.clearRect(0,0,128,128);c.imageSmoothingEnabled=!isPixel;c.drawImage(a.image,x,y,a.cell,a.cell,0,0,128,128);
   }
  }
  function pageVisible(){return [...views.values()].some(v=>v.visible)}
@@ -69,9 +71,10 @@ function installStudio(ctx){
  observer=new MutationObserver(records=>bindTargets(records));observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','aria-label'],attributeOldValue:true});
  style=document.createElement('style');style.textContent='.bot-studio-owned-avatar{position:relative!important;background:transparent!important;border:0!important;overflow:visible!important;border-radius:0!important;animation:none!important}.bot-studio-owned-avatar>img,.bot-studio-owned-avatar>.portal-agent-orb-art,.bot-studio-owned-avatar>.portal-agent-orb-tint{visibility:hidden!important}.bot-studio-owned-avatar::after{display:none!important}.bot-studio-live-avatar{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important;border-radius:0!important;z-index:2}';document.head.append(style);
  loop=createBudgetedLoop(draw,{fps:120,pauseWhenUnfocused:false,idleWhen:()=>!pageVisible()&&![...nodes.values()].some(n=>n.visible&&n.slot.isConnected)});
- for(const atom of [host.state.busy,host.state.busyBySession,host.state.focusedSessionOwner])ctx.onDispose(atom.listen(syncBusy));
- ctx.onEvent('message.complete',terminal);ctx.onEvent('error',terminal);for(const event of ['message.delta','reasoning.delta','tool.start'])ctx.onEvent(event,startEvent);
- function Editor(){const ref=useRef(null);const channel=useMemo(()=>crypto.randomUUID(),[]);const html=useMemo(()=>EDITOR_HTML.replace('__BOT_STUDIO_CHANNEL__',channel),[channel]);useEffect(()=>{const frame=ref.current,view={frame,channel,visible:true};views.set(channel,view);const io=new IntersectionObserver(entries=>{view.visible=entries[0]?.isIntersecting!==false;loop.wake()});io.observe(frame);loop.wake();return()=>{io.disconnect();views.delete(channel)}},[channel]);return jsx('iframe',{ref,title:'Bot Studio',srcDoc:html,sandbox:'allow-scripts',style:{width:'100%',height:'100%',minHeight:'650px',border:0,display:'block',background:'var(--ui-editor-bg, transparent)'}})}
+ for(const atom of [host.state.busy,host.state.awaitingResponse,host.state.busyBySession,host.state.focusedSessionOwner,host.state.focusedSessionId].filter(Boolean))ctx.onDispose(atom.listen(syncBusy));
+ if(reducedMotionQuery?.addEventListener){const onMotion=()=>loop?.wake();reducedMotionQuery.addEventListener('change',onMotion);ctx.onDispose(()=>reducedMotionQuery.removeEventListener('change',onMotion));}
+ for(const event of ['message.complete','error','message.cancelled','message.canceled','message.aborted'])ctx.onEvent(event,terminal);for(const event of ['message.delta','reasoning.delta','tool.start'])ctx.onEvent(event,startEvent);
+ function Editor(){const ref=useRef(null);const channel=useMemo(()=>crypto.randomUUID(),[]);const html=useMemo(()=>EDITOR_HTML.replace('__BOT_STUDIO_CHANNEL__',channel),[channel]);useEffect(()=>{const frame=ref.current,view={frame,channel,visible:true};views.set(channel,view);const io=new IntersectionObserver(entries=>{view.visible=entries[0]?.isIntersecting!==false;loop.wake()});io.observe(frame);loop.wake();return()=>{io.disconnect();views.delete(channel)}},[channel]);return jsx('div',{className:'bot-studio-shell','data-titlebar-inset':TITLEBAR_INSET,style:{width:'100%',height:'100%',minHeight:'650px',boxSizing:'border-box',display:'flex',flexDirection:'column',paddingTop:TITLEBAR_INSET,background:'var(--ui-editor-bg, #101113)'},children:jsx('iframe',{ref,title:'Bot Studio',srcDoc:html,sandbox:'allow-scripts',style:{flex:'1 1 auto',width:'100%',height:'100%',minHeight:0,border:0,display:'block',background:'var(--ui-editor-bg, transparent)'}})})}
  ctx.register({id:'page',area:ROUTES_AREA,data:{path:'/bot-studio'},render:()=>jsx(Editor,{})});
  ctx.register({id:'nav',area:SIDEBAR_NAV_AREA,data:{path:'/bot-studio',label:'Bot Studio',codicon:'robot'}});
  ctx.register({id:'open',area:PALETTE_AREA,data:{id:'bot-studio.open',label:'Open Bot Studio',keywords:['bot','avatar','character','studio'],run:()=>host.navigate('/bot-studio')}});

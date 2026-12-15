@@ -1,24 +1,32 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bot Studio</title>
 <style>
-:root{color-scheme:dark;--bg:#101113;--panel:#17191c;--line:#303239;--ink:#eeeef0;--muted:#93979f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Mona Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px}button,input,select{font:inherit}button,select{cursor:pointer}button{color:inherit;border:1px solid var(--line);background:#202226;border-radius:8px;padding:9px 12px;transition:background .15s,border-color .15s}button:hover{background:#2b2e33;border-color:#727780}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #d7dbe2;outline-offset:3px}button.active{background:#edeef0;color:#17191c;border-color:#edeef0}header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px}.mark{width:30px;height:27px;border:1px solid #888e96;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:inset 0 2px 6px #ffffff18}.mark i{display:block;width:4px;height:8px;background:#eceef2;border-radius:3px}h1{font-size:17px;font-weight:600;letter-spacing:-.5px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:3px}.badge{font-size:10px;letter-spacing:1.2px;color:#b7bcc5;border:1px solid #41454d;border-radius:5px;padding:5px 8px}.workspace{display:grid;grid-template-columns:220px minmax(280px,1fr) 258px;min-height:630px}.rail{padding:25px 18px;border-right:1px solid var(--line)}.eyebrow{color:#8e949e;font-size:10px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 16px}.preset{width:100%;background:transparent;text-align:left;display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:7px;border-color:transparent}.preset.current{border-color:#656b76;background:#202328}.preset canvas{width:46px;height:46px;flex-shrink:0}.preset b{font-weight:500;font-size:12px}.preset small{display:block;color:#969da7;font-size:10px;margin-top:4px}.rail-note{border-top:1px solid var(--line);padding-top:17px;margin-top:28px;color:#9298a2;font-size:11px;line-height:1.7}.stage-column{display:flex;flex-direction:column;min-width:0}.stage-top{padding:23px 25px 0;display:flex;justify-content:space-between;gap:8px}.stage-top span{color:#a6acb5;font-size:11px}.stage{position:relative;min-height:370px;flex:1;background-image:radial-gradient(#9ca3af17 .8px,transparent .8px);background-size:19px 19px;display:flex;align-items:center;justify-content:center;overflow:hidden}.stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,#101113 90%)}#hero{width:min(100%,430px);height:auto;aspect-ratio:1;position:relative;z-index:1}.stage-caption{position:absolute;left:25px;bottom:17px;color:#858b95;font-size:10px;z-index:2}.mode-row{display:flex;justify-content:center;gap:4px;padding:0 16px 24px;border-bottom:1px solid var(--line)}.mode-row button{background:transparent;font-size:11px;padding:8px 13px}.mode-row button.active{background:#e9ebee;color:#141619}.sidebar-preview{padding:21px 25px 25px;display:grid;grid-template-columns:1fr 1fr;gap:20px}.sample{display:flex;align-items:center;gap:11px;border:1px solid #454a53;background:#1b1e23;border-radius:11px;padding:8px 12px;min-width:0}.sample canvas{width:34px;height:34px;flex-shrink:0}.sample b{font-size:12px;font-weight:500}.sample small{font-size:10px;color:#949ba6;display:block;margin-top:3px}.mini-label{font-size:10px;color:#8f96a0;margin-bottom:9px}.actual{display:flex;align-items:center;gap:15px;height:52px}.actual canvas{width:24px;height:24px}.actual canvas:last-child{width:48px;height:48px}.inspector{border-left:1px solid var(--line);padding:25px 20px;background:#141619}.field{margin:0 0 23px}.field label{display:flex;justify-content:space-between;color:#b8bdc6;font-size:11px;margin-bottom:10px}.field label span{color:#717985;font-size:10px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.choices button{font-size:10px;padding:9px 3px;background:#1a1d21}.choices button.active{background:#e9ebee;color:#15171b}.colors{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:24px;height:24px;padding:0;border-radius:50%;border:3px solid #141619;outline:1px solid transparent;background:var(--c)!important}.swatch.active{outline-color:#f0f2f6}.range{width:100%;accent-color:#d2d6de}select,input[type=text]{width:100%;border:1px solid #363b43;background:#1c1f24;color:#e0e4ea;padding:9px;border-radius:7px}footer{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 26px;background:#15171a}.footer-note{max-width:460px;color:#8e96a1;font-size:11px;line-height:1.6}.footer-actions{display:flex;gap:8px}.primary{background:#e9ebee;color:#17191c;border-color:#e9ebee}.primary:hover{background:white}.library{border-top:1px solid var(--line);padding:21px 27px}.library-head{display:flex;justify-content:space-between;align-items:center}.library-head .eyebrow{margin-bottom:12px}.library-head span{font-size:10px;color:#9298a2}.saved-list{display:flex;gap:8px;flex-wrap:wrap;min-height:42px;align-items:center}.empty{font-size:11px;color:#747c87}.saved{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 3px;font-size:11px}.saved canvas{width:33px;height:33px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);border:1px solid #555d69;background:#272c33;color:#f0f2f5;padding:12px 20px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5;max-width:90%;font-size:12px}#toast.visible{opacity:1}@media(max-width:900px){.workspace{grid-template-columns:175px minmax(260px,1fr)}.inspector{grid-column:1/-1;border-top:1px solid var(--line);border-left:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 22px}.inspector>.eyebrow{grid-column:1/-1}.field{margin-bottom:18px}.stage{min-height:320px}}@media(max-width:560px){header{padding:0 16px}.workspace{grid-template-columns:1fr}.rail{border-right:0;border-bottom:1px solid var(--line);padding:15px;display:flex;gap:5px;overflow:auto}.rail>.eyebrow,.rail-note{display:none}.preset{min-width:130px;margin:0}.preset canvas{width:35px;height:35px}.preset small{display:none}.inspector{grid-template-columns:repeat(2,1fr)}.sidebar-preview{grid-template-columns:1fr}.stage{min-height:300px}footer{align-items:stretch;flex-direction:column}.footer-actions button{flex:1}.badge{font-size:8px}}
+:root{color-scheme:dark;--bg:#101113;--panel:#17191c;--line:#303239;--ink:#eeeef0;--muted:#93979f;--header-height:56px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Mona Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px}button,input,select{font:inherit}button,select{cursor:pointer}button{color:inherit;border:1px solid var(--line);background:#202226;border-radius:8px;padding:9px 12px;transition:background .15s,border-color .15s}button:hover{background:#2b2e33;border-color:#727780}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #d7dbe2;outline-offset:3px}button.active{background:#edeef0;color:#17191c;border-color:#edeef0}header{height:var(--header-height);min-height:var(--header-height);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;min-width:0}.mark{width:26px;height:24px;flex-shrink:0;border:1px solid #888e96;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:4px;box-shadow:inset 0 2px 6px #ffffff18}.mark i{display:block;width:3.5px;height:7px;background:#eceef2;border-radius:3px}h1{font-size:15px;line-height:1.15;font-weight:600;letter-spacing:-.4px;margin:0}.sub{font-size:11px;line-height:1.2;color:var(--muted);margin-top:1px}.badge{font-size:10px;letter-spacing:1.1px;color:#b7bcc5;border:1px solid #41454d;border-radius:5px;padding:4px 8px}.workspace{display:grid;grid-template-columns:220px minmax(280px,1fr) 258px;min-height:630px}.rail{padding:25px 18px;border-right:1px solid var(--line)}.eyebrow{color:#8e949e;font-size:10px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;margin:0 0 16px}.preset{width:100%;background:transparent;text-align:left;display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:7px;border-color:transparent}.preset.current{border-color:#656b76;background:#202328}.preset canvas{width:46px;height:46px;flex-shrink:0}.preset b{font-weight:500;font-size:12px}.preset small{display:block;color:#969da7;font-size:10px;margin-top:4px}.rail-note{border-top:1px solid var(--line);padding-top:17px;margin-top:28px;color:#9298a2;font-size:11px;line-height:1.7}.stage-column{display:flex;flex-direction:column;min-width:0}.stage-top{padding:23px 25px 0;display:flex;justify-content:space-between;gap:8px}.stage-top span{color:#a6acb5;font-size:11px}.stage{position:relative;min-height:370px;flex:1;background-image:radial-gradient(#9ca3af17 .8px,transparent .8px);background-size:19px 19px;display:flex;align-items:center;justify-content:center;overflow:hidden}.stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,#101113 90%)}#hero{width:min(100%,430px);height:auto;aspect-ratio:1;position:relative;z-index:1}.stage-caption{position:absolute;left:25px;bottom:17px;color:#858b95;font-size:10px;z-index:2}.mode-row{display:flex;justify-content:center;gap:4px;padding:0 16px 24px;border-bottom:1px solid var(--line)}.mode-row button{background:transparent;font-size:11px;padding:8px 13px}.mode-row button.active{background:#e9ebee;color:#141619}.sidebar-preview{padding:21px 25px 25px;display:grid;grid-template-columns:1fr 1fr;gap:20px}.sample{display:flex;align-items:center;gap:11px;border:1px solid #454a53;background:#1b1e23;border-radius:11px;padding:8px 12px;min-width:0}.sample canvas{width:34px;height:34px;flex-shrink:0}.sample b{font-size:12px;font-weight:500}.sample small{font-size:10px;color:#949ba6;display:block;margin-top:3px}.mini-label{font-size:10px;color:#8f96a0;margin-bottom:9px}.actual{display:flex;align-items:center;gap:15px;height:52px}.actual canvas{width:24px;height:24px}.actual canvas:last-child{width:48px;height:48px}.inspector{border-left:1px solid var(--line);padding:25px 20px;background:#141619}.field{margin:0 0 23px}.field label{display:flex;justify-content:space-between;color:#b8bdc6;font-size:11px;margin-bottom:10px}.field label span{color:#717985;font-size:10px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.choices button{font-size:10px;padding:9px 3px;background:#1a1d21}.choices button.active{background:#e9ebee;color:#15171b}.colors{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:24px;height:24px;padding:0;border-radius:50%;border:3px solid #141619;outline:1px solid transparent;background:var(--c)!important}.swatch.active{outline-color:#f0f2f6}.range{width:100%;accent-color:#d2d6de}select,input[type=text]{width:100%;border:1px solid #363b43;background:#1c1f24;color:#e0e4ea;padding:9px;border-radius:7px}footer{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 26px;background:#15171a}.footer-note{max-width:460px;color:#8e96a1;font-size:11px;line-height:1.6}.footer-actions{display:flex;gap:8px}.primary{background:#e9ebee;color:#17191c;border-color:#e9ebee}.primary:hover{background:white}.library{border-top:1px solid var(--line);padding:21px 27px}.library-head{display:flex;justify-content:space-between;align-items:center}.library-head .eyebrow{margin-bottom:12px}.library-head span{font-size:10px;color:#9298a2}.saved-list{display:flex;gap:8px;flex-wrap:wrap;min-height:42px;align-items:center}.empty{font-size:11px;color:#747c87}.saved{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 3px;font-size:11px}.saved canvas{width:33px;height:33px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);border:1px solid #555d69;background:#272c33;color:#f0f2f5;padding:12px 20px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5;max-width:90%;font-size:12px}#toast.visible{opacity:1}@media(max-width:900px){.workspace{grid-template-columns:175px minmax(260px,1fr)}.inspector{grid-column:1/-1;border-top:1px solid var(--line);border-left:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 22px}.inspector>.eyebrow{grid-column:1/-1}.field{margin-bottom:18px}.stage{min-height:320px}}@media(max-width:560px){header{padding:0 16px}.workspace{grid-template-columns:1fr}.rail{border-right:0;border-bottom:1px solid var(--line);padding:15px;display:flex;gap:5px;overflow:auto}.rail>.eyebrow,.rail-note{display:none}.preset{min-width:130px;margin:0}.preset canvas{width:35px;height:35px}.preset small{display:none}.inspector{grid-template-columns:repeat(2,1fr)}.sidebar-preview{grid-template-columns:1fr}.stage{min-height:300px}footer{align-items:stretch;flex-direction:column}.footer-actions button{flex:1}.badge{font-size:8px}}
 
 .stage{height:500px;min-height:340px;flex:none;background:#14171b}.stage:after{display:none}#hero{max-width:100%;aspect-ratio:auto;touch-action:none;cursor:grab}#hero:active{cursor:grabbing}.stage-column{position:sticky;top:0;align-self:start}.perf{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:13px 25px;border-bottom:1px solid var(--line);color:#929ba8;font-size:10px}.perf button{font-size:10px;padding:6px 9px}.perf #benchmarkResult{width:100%;color:#a8b0bb}.choices button{min-height:34px}.mode-row{padding-top:14px}.inspector{padding-bottom:4px}.workspace{min-height:750px}.stage-top{background:#14171b;padding-bottom:12px}#fps{font-variant-numeric:tabular-nums;color:#dce4e8}.stage-caption{font-size:10px}.rail-note{font-size:10px}
 @media(max-width:900px){.stage-column{position:static}.stage{height:410px}.workspace{min-height:0}}@media(max-width:560px){.stage{height:370px}.mode-row{flex-wrap:wrap}}
 
 .palette-row{margin-bottom:10px}.palette-name{display:block;font-size:9px;color:#858f9e;margin-bottom:7px;letter-spacing:.5px}.swatch{width:23px;height:23px}.custom-color{display:flex;gap:9px;margin-top:12px;align-items:center}.custom-color input[type=color]{width:34px;height:34px;border:1px solid #444b55;border-radius:7px;padding:3px;background:#20242b;cursor:pointer}.custom-color #hexColor{width:130px;font-family:ui-monospace,monospace}.custom-color [aria-invalid=true]{border-color:#d88080}.stage-column{top:0}#eyeColors{grid-template-columns:repeat(3,1fr)}.sample canvas,.actual canvas,.preset canvas,.saved canvas{background:transparent!important}.inspector .field label span{font-size:9px}.badge{white-space:nowrap}
 
-.state-compare{padding:16px 25px 20px;border-top:1px solid var(--line)}.compare-row{display:flex;gap:27px}.compare-row>div{display:flex;align-items:center;gap:9px}.compare-row canvas{width:34px;height:34px}.compare-row span{font-size:10px;color:#a2aab5}.mode-row{flex-wrap:wrap}#playSequence{border-color:#626d7c;color:#e6e9ed;background:#272d35}.inspector{align-self:start}.state-compare .mini-label{margin-bottom:12px}@media(max-width:560px){.compare-row{gap:14px}.compare-row>div{gap:5px}}
+.state-compare{padding:16px 25px 20px;border-top:1px solid var(--line)}.compare-row{display:flex;flex-wrap:wrap;gap:22px}.compare-row>div{display:flex;align-items:center;gap:9px}.compare-row canvas{width:34px;height:34px}.compare-row span{font-size:10px;color:#a2aab5}.mode-row{flex-wrap:wrap}#playSequence{border-color:#626d7c;color:#e6e9ed;background:#272d35}.inspector{align-self:start}.state-compare .mini-label{margin-bottom:12px}@media(max-width:560px){.compare-row{gap:14px}.compare-row>div{gap:5px}}
 
 .random-button{width:100%;background:#e7eaed;color:#181b20;font-weight:600;padding:12px 9px}.random-button:hover{background:#fff}.random-help{color:#9099a5;font-size:11px;line-height:1.7;margin:13px 0 25px}.random-selection{border-top:1px solid var(--line);padding-top:18px}.random-selection p{font-size:12px;color:#d0d6de;line-height:1.6}.random-selection .eyebrow{font-size:9px}@media(max-width:560px){.rail{display:block}.rail>.eyebrow{display:block;margin-bottom:10px}.random-button{width:auto;min-width:170px}.random-help{margin:10px 0 0}.random-selection{display:none}}
 
-[hidden]{display:none!important}button:disabled{opacity:.4;cursor:not-allowed}#refreshAgents{font-size:10px;margin-top:8px;width:100%;background:transparent}#confirmAssignment{position:fixed;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);background:#20242b;border:1px solid #626c78;box-shadow:0 12px 80px #000b;border-radius:14px;padding:22px;width:min(440px,90vw);line-height:1.7}#confirmAssignment>div{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}#saveOverlay{position:absolute;inset:0;background:#14171be8;display:flex;align-items:center;justify-content:center;z-index:9;font-size:13px;color:#dee5eb}.saved img{width:34px;height:34px;object-fit:contain}.footer-actions{flex-wrap:wrap;justify-content:flex-end}#currentAssignment{color:#b3becb}#connectionState{color:#d0d8df}
+[hidden]{display:none!important}button:disabled{opacity:.4;cursor:not-allowed}#refreshAgents{font-size:10px;margin-top:0;width:auto;background:transparent}#confirmAssignment{position:fixed;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);background:#20242b;border:1px solid #626c78;box-shadow:0 12px 80px #000b;border-radius:14px;padding:22px;width:min(440px,90vw);line-height:1.7}#confirmAssignment>div{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}#saveOverlay{position:absolute;inset:0;background:#14171be8;display:flex;align-items:center;justify-content:center;z-index:15;font-size:13px;color:#dee5eb}.saved img{width:34px;height:34px;object-fit:contain;border-radius:6px}.footer-actions{flex-wrap:wrap;justify-content:flex-end}#currentAssignment{color:#b3becb}#connectionState{color:#d0d8df}
+.header-right{display:flex;align-items:center;gap:12px;flex-shrink:0}.family-tabs{display:inline-flex;align-items:center;gap:3px;padding:2px;border:1px solid var(--line);border-radius:9px;background:#15171b}.family-tabs button{border:1px solid transparent;background:transparent;padding:5px 12px;border-radius:7px;font-size:12px;line-height:1.2;font-weight:500;color:#adb3bc}.family-tabs button.active{background:#edeef0;color:#17191c;border-color:#edeef0}.family-tabs .tab-sep{color:#555a64;font-size:11px;user-select:none;padding:0 2px}.studio-shell{position:relative}.human-stage{display:flex;align-items:center;justify-content:center;position:relative}.human-preview-frame{width:320px;height:320px;border-radius:18px;overflow:hidden;border:1px solid #2b2f38;background:#101216;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 36px #0006}#humanSvgHost{width:100%;height:100%;display:block}#humanSvgHost svg{width:100%;height:100%;display:block}#humanPixelHero{width:320px;height:320px;display:block}.pixelated{image-rendering:pixelated;image-rendering:crisp-edges}.human-presets{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:14px}.human-preset-btn{width:100%;text-align:left;padding:8px 10px;font-size:12px;display:flex;align-items:center;justify-content:space-between}.human-preset-btn small{color:#8c939e;font-size:10px}.human-preset-btn.active small{color:#3a3f48}.preset-status{font-size:10px;color:#9ea6b2;margin:-6px 0 12px;display:block}.tile-box{overflow:hidden;border-radius:8px;background:#101216;border:1px solid #2b2f38;flex-shrink:0;display:flex;align-items:center;justify-content:center}.tile-box svg,.tile-box canvas{width:100%;height:100%;display:block}.tile-34{width:34px;height:34px}.tile-64{width:64px;height:64px}.human-tiles-pair{display:flex;align-items:flex-end;gap:14px}.human-tiles-pair .tile-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:#9aa2ae}.assign-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 28px;border-top:1px solid var(--line);background:#14161a}.assign-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.assign-controls label{font-size:11px;color:#9aa2ae;letter-spacing:.4px}.assign-controls select{min-width:220px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#202226;color:var(--ink)}.saved{display:inline-flex;align-items:center;gap:8px}.saved .saved-meta{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}.saved .fam-tag{font-size:9px;color:#8e95a1;letter-spacing:.4px;text-transform:uppercase}.saved.active .fam-tag{color:#3b4048}.h-swatches{display:flex;flex-wrap:wrap;gap:7px}.h-field-disabled{opacity:.42;pointer-events:none}
 </style></head><body>
-<header><div class="brand"><div class="mark"><i></i><i></i></div><div><h1>Bot Studio</h1><div class="sub">Less clutter. More character.</div></div></div><span class="badge">CONNECTING…</span></header>
-<main class="workspace"><aside class="rail"><p class="eyebrow">Discover a character</p><button class="random-button" id="generateRandom">Generate random</button><p class="random-help">A fresh combination of body, material, color, eyes and antenna.</p><div class="random-selection"><span class="eyebrow">Current combination</span><p id="randomDescription">Little ghost / Painted wood</p></div><div class="rail-note">Local combinations. No AI credits.<br><br>Save to your library, then choose an agent and Apply.<br><br>No avatar changes until you confirm Apply.</div></aside>
-<section class="stage-column"><div class="stage-top"><span id="designTitle">Little ghost / Painted wood</span><span id="fps">Measuring FPS</span></div><div class="stage"><div id="saveOverlay" hidden><div id="saveProgress" role="status">Rendering animations…</div></div><canvas id="hero" width="640" height="640" aria-label="Animated bot preview"></canvas><span class="stage-caption">Drag to turn · changes apply only after confirmation</span></div><div class="mode-row" id="modes"><button data-mode="idle" class="active">Idle</button><button data-mode="thinking">Thinking</button><button data-mode="happy">Happy</button><button id="playSequence">Play sequence</button><button id="resetView">Reset view</button><button id="pause" aria-pressed="false">Pause</button></div><div class="perf"><span id="fit">Surface-fit face</span><span id="renderCost">Waiting for frames</span><button id="benchmark">Run 5s check</button><span id="benchmarkResult">Target: 60 FPS · measured only while visible</span></div><div class="sidebar-preview"><div><div class="mini-label">SIDEBAR · CLOSE-FRAMED 34 PX</div><div class="sample"><canvas id="sidebar" width="102" height="102"></canvas><div><b id="sampleName">Selected agent</b><small id="sampleStatus">Idle · character preview</small></div></div></div><div><div class="mini-label">ICON CROP · 24 / 34 / 48</div><div class="actual"><canvas data-small="24" width="72" height="72"></canvas><canvas data-small="34" width="102" height="102" style="width:34px;height:34px"></canvas><canvas data-small="48" width="144" height="144"></canvas></div></div></div><div class="state-compare"><div class="mini-label">STATE COMPARISON · ACTUAL 34 PX</div><div class="compare-row"><div><canvas data-compare="idle" width="102" height="102"></canvas><span>Idle</span></div><div><canvas data-compare="thinking" width="102" height="102"></canvas><span>Thinking</span></div><div><canvas data-compare="happy" width="102" height="102"></canvas><span>Happy</span></div></div></div></section>
-<aside class="inspector"><p class="eyebrow">Make it yours</p><div class="field"><label>Body <span>Silhouette</span></label><div class="choices" id="shapes"></div></div><div class="field"><label>Material <span>Physical shading</span></label><div class="choices" id="materials"></div></div><div class="field"><label>Body color</label><div id="colors"></div><div class="custom-color"><input type="color" id="customColor" value="#d6b5d0" aria-label="Custom body color"><input type="text" id="hexColor" value="#d6b5d0" maxlength="7" aria-label="Body color HEX" spellcheck="false"></div></div><div class="field"><label>Eyes</label><div class="choices" id="eyes"></div></div><div class="field"><label>Eye color <span>Independent of material</span></label><div class="choices" id="eyeColors"></div></div><div class="field"><label>Antenna</label><div class="choices" id="antennas"></div></div><div class="field"><label>Preset name</label><input id="presetName" type="text" value="Lilac Spirit" maxlength="32"></div><div class="field"><label>Assign to <span>Real agents</span></label><select id="agent"><option value="">Loading agents…</option></select><button id="refreshAgents" type="button">Refresh agents</button></div></aside></main><div id="confirmAssignment" hidden role="dialog" aria-label="Confirm avatar change"><p id="confirmText"></p><div><button id="cancelAssignment">Cancel</button><button id="confirmAction" class="primary">Confirm Apply</button></div></div>
-<footer><div class="footer-note"><span id="connectionState">Connecting to Hermes…</span><br><span id="assignmentHint">No avatar changes until you confirm Apply.</span><br><span id="currentAssignment"></span></div><div class="footer-actions"><button id="save" disabled>Save to library</button><button id="restore" disabled>Restore previous</button><button class="primary" id="apply" disabled>Apply to agent</button></div></footer><section class="library"><div class="library-head"><p class="eyebrow">Your character library</p><span><span id="libraryCount">Persistent local library</span></span></div><div class="saved-list" id="library"><span class="empty">Save a character. Your library survives closing Hermes.</span></div></section><div id="toast" role="status" aria-live="polite"></div>
+<header><div class="brand"><div class="mark"><i></i><i></i></div><div><h1>Bot Studio</h1><div class="sub">Less clutter. More character.</div></div></div><div class="header-right"><div class="family-tabs" role="tablist" aria-label="Bots | Humans"><button type="button" role="tab" id="tabBots" data-family="bots" aria-selected="true" class="active">Bots</button><span class="tab-sep" aria-hidden="true">|</span><button type="button" role="tab" id="tabHumans" data-family="human" aria-selected="false">Humans</button></div><span class="badge">CONNECTING...</span></div></header>
+<div class="studio-shell"><div id="saveOverlay" hidden><div id="saveProgress" role="status">Rendering animations...</div></div>
+<main class="workspace" id="workspaceBots"><aside class="rail"><p class="eyebrow">Discover a character</p><button class="random-button" id="generateRandom">Generate random</button><p class="random-help">A fresh combination of body, material, color, eyes and antenna.</p><div class="random-selection"><span class="eyebrow">Current combination</span><p id="randomDescription">Little ghost / Painted wood</p></div><div class="rail-note">Local combinations. No AI credits.<br><br>Save to your library, then choose an agent and Apply.<br><br>No avatar changes until you confirm Apply.</div></aside>
+<section class="stage-column"><div class="stage-top"><span id="designTitle">Little ghost / Painted wood</span><span id="fps">Measuring FPS</span></div><div class="stage"><canvas id="hero" width="640" height="640" aria-label="Animated bot preview"></canvas><span class="stage-caption">Drag to turn · changes apply only after confirmation</span></div><div class="mode-row" id="modes"><button data-mode="idle" class="active">Idle</button><button data-mode="thinking">Thinking</button><button data-mode="happy">Happy</button><button data-mode="frustrated">Frustrated</button><button id="playSequence">Play sequence</button><button id="resetView">Reset view</button><button id="pause" aria-pressed="false">Pause</button></div><div class="perf"><span id="fit">Surface-fit face</span><span id="renderCost">Waiting for frames</span><button id="benchmark">Run 5s check</button><span id="benchmarkResult">Target: 60 FPS · measured only while visible</span></div><div class="sidebar-preview"><div><div class="mini-label">SIDEBAR · CLOSE-FRAMED 34 PX</div><div class="sample"><canvas id="sidebar" width="102" height="102"></canvas><div><b id="sampleName">Selected agent</b><small id="sampleStatus">Idle · character preview</small></div></div></div><div><div class="mini-label">ICON CROP · 24 / 34 / 48</div><div class="actual"><canvas data-small="24" width="72" height="72"></canvas><canvas data-small="34" width="102" height="102" style="width:34px;height:34px"></canvas><canvas data-small="48" width="144" height="144"></canvas></div></div></div><div class="state-compare"><div class="mini-label">STATE COMPARISON · ACTUAL 34 PX</div><div class="compare-row"><div><canvas data-compare="idle" width="102" height="102"></canvas><span>Idle</span></div><div><canvas data-compare="thinking" width="102" height="102"></canvas><span>Thinking</span></div><div><canvas data-compare="happy" width="102" height="102"></canvas><span>Happy</span></div><div><canvas data-compare="frustrated" width="102" height="102"></canvas><span>Frustrated</span></div></div></div></section>
+<aside class="inspector"><p class="eyebrow">Make it yours</p><div class="field"><label>Body <span>Silhouette</span></label><div class="choices" id="shapes"></div></div><div class="field"><label>Material <span>Physical shading</span></label><div class="choices" id="materials"></div></div><div class="field"><label>Body color</label><div id="colors"></div><div class="custom-color"><input type="color" id="customColor" value="#d6b5d0" aria-label="Custom body color"><input type="text" id="hexColor" value="#d6b5d0" maxlength="7" aria-label="Body color HEX" spellcheck="false"></div></div><div class="field"><label>Eyes</label><div class="choices" id="eyes"></div></div><div class="field"><label>Eye color <span>Independent of material</span></label><div class="choices" id="eyeColors"></div></div><div class="field"><label>Antenna</label><div class="choices" id="antennas"></div></div><div class="field"><label>Preset name</label><input id="presetName" type="text" value="Lilac Spirit" maxlength="32"></div></aside></main>
+<main class="workspace" id="workspaceHumans" hidden><aside class="rail"><p class="eyebrow">Discover a human</p><button class="random-button" id="humanRandom">Randomize</button><p class="random-help">Mix person, preset, accessories and colors. Keeps the selected style.</p><p class="eyebrow">Personality presets</p><span class="preset-status" id="humanPresetState">Preset: Hacker</span><div class="human-presets" id="humanPresets"></div><div class="random-selection"><span class="eyebrow">Current combination</span><p id="humanSummary">Eli / Anime / Hacker</p></div><div class="rail-note">Local rendering. No AI credits.<br><br>Anime and Comics export 60 fps WebP. Pixel Art exports 12 fps lossless PNG.<br><br>No avatar changes until you confirm Apply.</div></aside>
+<section class="stage-column"><div class="stage-top"><span id="humanDesignTitle">Eli / Anime / Hacker</span><span id="humanFpsBadge">60 fps WebP</span></div><div class="stage human-stage"><div class="human-preview-frame" id="humanPreviewFrame"><div id="humanSvgHost" aria-label="Animated human preview"></div><canvas id="humanPixelHero" width="64" height="64" class="pixelated" hidden aria-label="Animated pixel art human preview"></canvas></div><span class="stage-caption">Live preview · changes apply only after confirmation</span></div><div class="mode-row" id="humanModes"><button data-hmode="idle" class="active">Idle</button><button data-hmode="thinking">Thinking</button><button data-hmode="happy">Happy</button><button data-hmode="frustrated">Frustrated</button><button id="humanReplay">Replay</button><button id="humanPlaySequence">Play sequence</button><button id="humanPause" aria-pressed="false">Pause</button></div><div class="sidebar-preview"><div><div class="mini-label">SIDEBAR · ACTUAL 34 PX</div><div class="sample"><div class="tile-box tile-34"><div id="humanTile34Svg"></div><canvas id="humanTile34Px" width="64" height="64" class="pixelated" hidden></canvas></div><div><b id="humanSampleName">Selected agent</b><small id="humanSampleStatus">Idle · character preview</small></div></div></div><div><div class="mini-label">SIDEBAR TILES · 64 PX / 34 PX</div><div class="human-tiles-pair"><div class="tile-wrap"><div class="tile-box tile-64"><div id="humanTile64Svg"></div><canvas id="humanTile64Px" width="64" height="64" class="pixelated" hidden></canvas></div><span>64 px</span></div><div class="tile-wrap"><div class="tile-box tile-34"><div id="humanTile34bSvg"></div><canvas id="humanTile34bPx" width="64" height="64" class="pixelated" hidden></canvas></div><span>34 px</span></div></div></div></div><div class="state-compare"><div class="mini-label">STATE COMPARISON · ACTUAL 34 PX</div><div class="compare-row" id="humanCompareRow"><div><div class="tile-box tile-34" data-hcompare="idle"></div><span>Idle</span></div><div><div class="tile-box tile-34" data-hcompare="thinking"></div><span>Thinking</span></div><div><div class="tile-box tile-34" data-hcompare="happy"></div><span>Happy</span></div><div><div class="tile-box tile-34" data-hcompare="frustrated"></div><span>Frustrated</span></div></div></div></section>
+<aside class="inspector"><p class="eyebrow">Customize human</p><div class="field"><label>Person <span>Base face</span></label><div class="choices" id="hPerson"></div></div><div class="field"><label>Style <span>Renderer &amp; export</span></label><div class="choices" id="hStyle"></div></div><div class="field"><label>Outfit</label><div class="choices" id="hOutfit"></div></div><div class="field"><label>Outfit color</label><div class="h-swatches" id="hOutfitColors"></div><div class="custom-color"><input type="color" id="hOutfitColorPicker" value="#2b2f36" aria-label="Custom outfit color"><input type="text" id="hOutfitColorHex" value="#2b2f36" maxlength="7" aria-label="Outfit color HEX" spellcheck="false"></div></div><div class="field"><label>Expression</label><div class="choices" id="hExpression"></div></div><div class="field"><label>Glasses</label><div class="choices" id="hGlasses"></div></div><div class="field" id="hFrameField"><label>Glasses frame</label><div class="choices" id="hFrame"></div></div><div class="field"><label>Facial hair</label><div class="choices" id="hFacial"></div></div><div class="field"><label>Earrings</label><div class="choices" id="hEarrings"></div></div><div class="field"><label>Headphones</label><div class="choices" id="hHeadphones"></div></div><div class="field"><label>Accent color <span>Background tint</span></label><div class="h-swatches" id="hAccentColors"></div><div class="custom-color"><input type="color" id="hAccentColorPicker" value="#3ecf8e" aria-label="Custom accent color"><input type="text" id="hAccentColorHex" value="#3ecf8e" maxlength="7" aria-label="Accent color HEX" spellcheck="false"></div></div><div class="field"><label>Character name</label><input id="humanPresetName" type="text" value="Eli Hacker" maxlength="32"></div></aside></main>
+</div>
+<div class="assign-bar"><div class="assign-controls"><label for="agent">Assign to agent</label><select id="agent"><option value="">Loading agents...</option></select><button id="refreshAgents" type="button">Refresh agents</button></div></div>
+<div id="confirmAssignment" hidden role="dialog" aria-label="Confirm avatar change"><p id="confirmText"></p><div><button id="cancelAssignment">Cancel</button><button id="confirmAction" class="primary">Confirm Apply</button></div></div>
+<footer><div class="footer-note"><span id="connectionState">Connecting to Hermes...</span><br><span id="assignmentHint">No avatar changes until you confirm Apply.</span><br><span id="currentAssignment"></span></div><div class="footer-actions"><button id="save" disabled>Save to library</button><button id="restore" disabled>Restore previous</button><button class="primary" id="apply" disabled>Apply to agent</button></div></footer><section class="library"><div class="library-head"><p class="eyebrow">Your character library</p><span><span id="libraryCount">Persistent local library</span></span></div><div class="saved-list" id="library"><span class="empty">Save a character. Your library survives closing Hermes.</span></div></section><div id="toast" role="status" aria-live="polite"></div>
 
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -39,8 +47,10 @@ const presets=[
 {name:'Blue Mallow',shape:'cloud',material:'gel',color:'#86b5ce',eyes:'round',eyeColor:'dark',antenna:'none'},
 {name:'Apricot Pillow',shape:'pillow',material:'silicone',color:'#e7a58d',eyes:'pill',eyeColor:'dark',antenna:'bob'},
 {name:'Silver Star',shape:'star',material:'satin',color:'#b6c0ca',eyes:'pixel',eyeColor:'dark',antenna:'loop'}];
-const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let config={...presets[0]},mode='idle',paused=reducedMotion,library=[],thumbs=[],savedThumbs=[],root,eyeGroups=[],happyEyes=[],dotMeshes=[],antenna,meshCount=0;
+const reducedMotionQuery=matchMedia('(prefers-reduced-motion: reduce)');
+let reducedMotion=reducedMotionQuery.matches;
+reducedMotionQuery.addEventListener?.('change',e=>{reducedMotion=e.matches});
+let config={...presets[0]},mode='idle',paused=reducedMotion,library=[],thumbs=[],savedThumbs=[],root,eyeGroups=[],happyEyes=[],squeezedEyes=[],dotMeshes=[],antenna,meshCount=0;
 let yaw=0,pitch=0,targetYaw=0,targetPitch=0,drag=null,raf=0,simTime=0,lastTime=0,frames=[],renderTimes=[],lastStats=0,benchmark=null,modeStart=0,sequence=null,effectGroup=null;
 window.studioErrors=[];window.addEventListener('error',e=>window.studioErrors.push(e.message));
 const container=$('.stage'),hero=$('#hero');
@@ -92,7 +102,7 @@ function bodyMaterial(c){const base={color:c.color,envMapIntensity:1,metalness:0
  return new T.MeshPhysicalMaterial({...base,roughness:.23,transmission:.38,thickness:.8,ior:1.27,attenuationColor:new T.Color(c.color),attenuationDistance:1.65,clearcoat:.6});
 }
 function disposeRoot(){if(effectGroup){effectGroup.traverse(o=>{o.geometry?.dispose();if(o.material)o.material.dispose()});scene.remove(effectGroup);effectGroup=null}if(!root)return;root.traverse(o=>{o.geometry?.dispose();if(o.material){for(const m of [].concat(o.material))m.dispose()}});scene.remove(root)}
-function build(c=config){disposeRoot();root=new T.Group();scene.add(root);eyeGroups=[];happyEyes=[];dotMeshes=[];antenna=null;
+function build(c=config){disposeRoot();root=new T.Group();scene.add(root);eyeGroups=[];happyEyes=[];squeezedEyes=[];dotMeshes=[];antenna=null;
  const geo=makeGeometry(c.shape),body=new T.Mesh(geo,bodyMaterial(c));root.add(body);body.name='body';
  const probe=new T.Mesh(geo,new T.MeshBasicMaterial({side:T.DoubleSide}));probe.updateMatrixWorld();const ray=new T.Raycaster(),dir=new T.Vector3(0,0,-1);const hitAt=(x,y)=>{ray.set(new T.Vector3(x+0.000013,y+0.000017,3),dir);const hit=ray.intersectObject(probe,false)[0];return hit?.point.z??null};
  const faceY={bean:-.16,cloud:-.08,drop:-.12,star:-.08,ghost:-.06,donut:.67}[c.shape]||0;
@@ -108,6 +118,7 @@ function build(c=config){disposeRoot();root=new T.Group();scene.add(root);eyeGro
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));g.computeVertexNormals();const normals=g.attributes.normal,position=g.attributes.position,sums=new Map(),keys=[];for(let i=0;i<position.count;i++){const key=[position.getX(i),position.getY(i),position.getZ(i)].map(v=>v.toFixed(5)).join(',');keys.push(key);let sum=sums.get(key);if(!sum){sum=new T.Vector3();sums.set(key,sum)}sum.add(new T.Vector3().fromBufferAttribute(normals,i))}for(let i=0;i<position.count;i++){const n=sums.get(keys[i]).normalize();normals.setXYZ(i,n.x,n.y,n.z)}flat.dispose();if(source!==flat)source.dispose();const mesh=new T.Mesh(g,material);root.add(mesh);return mesh;
  }
  function roundShape(w,h,r){const s=new T.Shape();s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);s.lineTo(-w/2+r,h/2);s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);return s}
+ function chevron(a,b,th,dir){const s=new T.Shape(),d=dir;s.moveTo(-a*d,b);s.lineTo(a*d,0);s.lineTo(-a*d,-b);s.lineTo(-a*d,-b+th*1.3);s.lineTo((a-th*2.2)*d,0);s.lineTo(-a*d,b-th*1.3);s.closePath();return s}
  const bodyLuma=new T.Color(c.color).getHSL({}).l;
  const ink=c.eyeColor==='dark'?'#07090c':c.eyeColor==='cream'?'#fff5db':bodyLuma<.26?'#fff5db':'#07090c';
  root.userData.eyeInk=ink;root.userData.eyeColorChoice=c.eyeColor||'auto';
@@ -120,6 +131,12 @@ function build(c=config){disposeRoot();root=new T.Group();scene.add(root);eyeGro
   // Pivot at each eye's own center so blinks do not slide across the face.
   const pivot=new T.Group();pivot.position.set(x,y,0);root.add(pivot);pivot.attach(eye);eye.traverse(o=>{o.renderOrder=20});eyeGroups.push(pivot);
  const arch=new T.Shape(),radius=.16*fit,thickness=.07*fit;arch.moveTo(-radius,0);arch.absarc(0,0,radius,Math.PI,0,true);arch.lineTo(radius-thickness,0);arch.absarc(0,0,radius-thickness,0,Math.PI,false);arch.closePath();const happyEye=shapePatch(arch,eyeMat(),x,faceY-.035,.09);happyEye.renderOrder=20;happyEye.visible=false;happyEyes.push(happyEye);
+ const sqPixel=c.eyes==='pixel',sqBoost=sqPixel||c.shape==='star'||c.shape==='bean'||c.shape==='drop';
+ const sqA=(c.shape==='star'?(sqPixel?.18:.155):sqPixel?(c.shape==='donut'?.145:.165):c.shape==='bean'?.16:c.shape==='drop'?.155:.12)*fit;
+ const sqB=(c.shape==='star'?(sqPixel?.175:.155):sqPixel?(c.shape==='donut'?.14:.16):c.shape==='bean'?.155:c.shape==='drop'?.15:.115)*fit;
+ const sqTh=(c.shape==='star'?(sqPixel?.086:.076):sqPixel?(c.shape==='donut'?.072:.08):c.shape==='bean'?.078:c.shape==='drop'?.076:.062)*fit;
+ const sqY=faceY+(c.shape==='star'?.095:c.shape==='bean'?.075:c.shape==='drop'?.05:sqBoost&&c.shape!=='donut'?.02:0)*fit;
+ const sq=chevron(sqA,sqB,sqTh,-sign);const sqEye=shapePatch(sq,eyeMat(),x,sqY,.09);sqEye.renderOrder=20;sqEye.visible=false;squeezedEyes.push(sqEye);
  }
  for(let i=0;i<3;i++){const dot=new T.Shape();dot.absarc(0,0,.11*fit,0,Math.PI*2,false);const mesh=shapePatch(dot,eyeMat(),(i-1)*.275*fit,faceY,.078);mesh.renderOrder=20;mesh.visible=false;dotMeshes.push(mesh)}
  if(c.material==='gel'){const random=rng(91);for(let i=0;i<10;i++){const bubble=new T.Mesh(new T.SphereGeometry(.02+random()*.035,10,8),new T.MeshPhysicalMaterial({color:'#ffffff',roughness:.12,transparent:true,opacity:.2,depthWrite:false}));bubble.position.set((random()-.5)*.85,(random()-.5)*1.1,(random()-.5)*.4);root.add(bubble)}}
@@ -142,16 +159,29 @@ function build(c=config){disposeRoot();root=new T.Group();scene.add(root);eyeGro
 
  probe.material.dispose();root.userData.faceFit=fit;meshCount=0;root.traverse(o=>{if(o.isMesh||o.isLine)meshCount++});const iconBounds=new T.Box3().setFromObject(root);root.userData.iconFrame={center:iconBounds.getCenter(new T.Vector3()),size:iconBounds.getSize(new T.Vector3())};pose(simTime);return root;
 }
+const FRUS=1.5;
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+function frusK(a){return a<.12?ease(a/.12):a<.85?1:a<FRUS?1-ease((a-.85)/.65):0}
+function robotFrustrated(age){
+ const k=frusK(age);
+ if(reducedMotion){const on=age<1.2;for(const e of eyeGroups)e.visible=!on;for(const s of squeezedEyes)s.visible=on;return}
+ root.rotation.x+=.24*k;root.position.y-=.085*k;root.scale.y*=1-.07*k;root.scale.x*=1+.035*k;
+ root.rotation.z+=Math.sin(age*34)*.045*Math.exp(-age*6);
+ const shut=k>.3;for(const e of eyeGroups){e.visible=!shut;if(!shut)e.scale.y*=1-(k/.3)*.75}for(const s of squeezedEyes)s.visible=shut;
+ if(antenna){antenna.rotation.z+=Math.sin(age*17)*.42*Math.exp(-age*2.4)+.18*k;antenna.rotation.x=.22*k}
+}
 function pose(t){if(!root)return;
  const body=root.getObjectByName('body');if(body?.geometry.userData.skirtBase){const pos=body.geometry.attributes.position,base=body.geometry.userData.skirtBase;for(let i=0;i<pos.count;i++){const y=base[i*3+1],w=Math.max(0,Math.min(1,(-y-.42)/.45));pos.setY(i,y+Math.sin(t*2.7+base[i*3]*5)*.018*w)}pos.needsUpdate=true;}
- const happy=mode==='happy',age=Math.max(0,t-modeStart),burst=happy&&age<.95&&!reducedMotion;
+ const happy=mode==='happy',frustrated=mode==='frustrated',age=Math.max(0,t-modeStart),burst=happy&&age<.95&&!reducedMotion;
  const jump=burst?Math.sin(Math.min(1,age/.7)*Math.PI)*.16:0;
  root.position.y=Math.sin(t*2.3)*.025+jump;root.rotation.set(pitch+Math.sin(t*1.1)*.045,yaw+Math.sin(t*.7)*.15,Math.sin(t*1.7)*(happy?.055:.025));root.scale.set(1+(config.material==='gel'?Math.sin(t*2.4)*.018:0),1+Math.sin(t*2.2)*.013,1);
  const phase=t%4.7,blink=phase>4.5?Math.max(.06,Math.abs((phase-4.6)/.1)):1;
- for(const eye of eyeGroups){eye.visible=mode==='idle';eye.scale.y=blink;eye.rotation.z=0;eye.position.x+=(Math.sin(t*.7)*.018-(eye.userData.look||0));eye.userData.look=Math.sin(t*.7)*.018}
+ for(const eye of eyeGroups){eye.visible=mode==='idle'||frustrated;eye.scale.y=blink;eye.rotation.z=0;eye.position.x+=(Math.sin(t*.7)*.018-(eye.userData.look||0));eye.userData.look=Math.sin(t*.7)*.018}
  for(const eye of happyEyes)eye.visible=happy;
+ for(const eye of squeezedEyes)eye.visible=false;
  for(let i=0;i<dotMeshes.length;i++){const dot=dotMeshes[i];dot.visible=mode==='thinking';dot.position.y=mode==='thinking'?Math.max(0,Math.sin(t*5.8-i*.9))*.085:0;dot.material.opacity=mode==='thinking'?.65+.35*Math.max(0,Math.sin(t*5.8-i*.9)):1}
- if(antenna){antenna.rotation.z=Math.sin(t*(happy?7:3))*(happy?.19:.07);antenna.scale.y=config.antenna==='spring'?1+Math.sin(t*(happy?7:3))*.09:1;antenna.traverse(o=>{if(o.name==='antennaTip')o.material.emissiveIntensity=mode==='thinking'?.3+.4*(.5+.5*Math.sin(t*5.8)):0})}
+ if(antenna){antenna.rotation.x=0;antenna.rotation.z=Math.sin(t*(happy?7:3))*(happy?.19:.07);antenna.scale.y=config.antenna==='spring'?1+Math.sin(t*(happy?7:3))*.09:1;antenna.traverse(o=>{if(o.name==='antennaTip')o.material.emissiveIntensity=mode==='thinking'?.3+.4*(.5+.5*Math.sin(t*5.8)):0})}
+ if(frustrated)robotFrustrated(age);
  if(effectGroup){effectGroup.visible=burst;effectGroup.position.copy(root.position);effectGroup.rotation.copy(root.rotation);effectGroup.scale.copy(root.scale);for(const [i,s]of effectGroup.children.entries()){const pop=Math.max(.001,Math.sin(Math.min(1,age/.95)*Math.PI));s.scale.setScalar(.5+pop*.75);s.rotation.z=age*(i?1:-1)*.8;s.material.opacity=pop}}
 }
 
@@ -168,12 +198,12 @@ function renderIcon(){
 function copyPreview(canvas){const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(iconCache,0,0,canvas.width,canvas.height)}
 function staticPreviews(){renderIcon();for(const canvas of [$('#sidebar'),...document.querySelectorAll('[data-small]')])copyPreview(canvas);render()}
 
-function refreshComparison(){const savedMode=mode,savedStart=modeStart;for(const canvas of document.querySelectorAll('[data-compare]')){mode=canvas.dataset.compare;modeStart=simTime;pose(simTime+.28);renderIcon();copyPreview(canvas)}mode=savedMode;modeStart=savedStart;pose(simTime);staticPreviews()}
+function refreshComparison(){const savedMode=mode,savedStart=modeStart;for(const canvas of document.querySelectorAll('[data-compare]')){mode=canvas.dataset.compare;modeStart=simTime;pose(simTime+(mode==='frustrated'?.45:.28));renderIcon();copyPreview(canvas)}mode=savedMode;modeStart=savedStart;pose(simTime);staticPreviews()}
 function changeMode(next){mode=next;modeStart=simTime;pose(simTime);staticPreviews();update()}
 function stopSequence(){sequence=null;$('#playSequence').textContent='Play sequence';}
-function updateSequence(){if(!sequence)return;const elapsed=simTime-sequence.start,next=elapsed<1.4?'idle':elapsed<4.2?'thinking':elapsed<6?'happy':'idle';if(next!==mode)changeMode(next);if(elapsed>=6){stopSequence();update()}}
+function updateSequence(){if(!sequence)return;const elapsed=simTime-sequence.start,next=elapsed<1.2?'idle':elapsed<3.4?'thinking':elapsed<5?'happy':elapsed<5.8?'idle':elapsed<7.8?'thinking':elapsed<9.3?'frustrated':'idle';if(next!==mode)changeMode(next);if(elapsed>=9.3){stopSequence();update()}}
 function redraw(){if(benchmark){benchmark=null;$('#benchmark').disabled=false;$('#benchmark').textContent='Run 5s check'}build();refreshComparison();frames=[];renderTimes=[];$('#benchmarkResult').textContent='Target: 60 FPS · run a fresh check for this combination';window.studio&&(window.studio.lastBenchmark=null)}
-function resize(){const width=Math.max(200,Math.min(container.clientWidth,590)),height=Math.max(340,Math.min(500,container.clientHeight));renderer.setSize(width,height,false);hero.style.width=width+'px';hero.style.height=height+'px';camera.aspect=width/height;camera.updateProjectionMatrix();render()}
+function resize(){if(window.__BOT_STUDIO_FAMILY__&&window.__BOT_STUDIO_FAMILY__!=='bots')return;const width=Math.max(200,Math.min(container.clientWidth,590)),height=Math.max(340,Math.min(500,container.clientHeight));renderer.setSize(width,height,false);hero.style.width=width+'px';hero.style.height=height+'px';camera.aspect=width/height;camera.updateProjectionMatrix();render()}
 new ResizeObserver(resize).observe(container);
 function choose(id,options,key){for(const [value,label]of options){const b=document.createElement('button');b.dataset.value=value;b.textContent=label;b.onclick=()=>{config[key]=value;redraw();update()};$(id).append(b)}}
 choose('#shapes',Object.entries(shapeLabels),'shape');choose('#materials',Object.entries(materialLabels),'material');choose('#eyes',[['pill','Pill'],['round','Round'],['pixel','Pixel']],'eyes');choose('#antennas',[['none','None'],['bob','Bob'],['sprout','Sprout'],['loop','Loop'],['spring','Spring']],'antenna');choose('#eyeColors',[['auto','Auto'],['dark','Black'],['cream','Cream']],'eyeColor');
@@ -203,8 +233,8 @@ $('#save').onclick=()=>{if(library.length>=12){toast('Demo library limit: 12.');
 hero.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:targetYaw,pitch:targetPitch};hero.setPointerCapture(e.pointerId)});hero.addEventListener('pointermove',e=>{if(!drag)return;targetYaw=Math.max(-1.1,Math.min(1.1,drag.yaw+(e.clientX-drag.x)*.008));targetPitch=Math.max(-.6,Math.min(.6,drag.pitch+(e.clientY-drag.y)*.006));if(paused){yaw=targetYaw;pitch=targetPitch;pose(simTime);staticPreviews()}});hero.addEventListener('pointerup',()=>drag=null);hero.addEventListener('pointercancel',()=>drag=null);$('#resetView').onclick=()=>{targetYaw=targetPitch=yaw=pitch=0;pose(simTime);staticPreviews()};
 $('#playSequence').onclick=()=>{if(sequence){stopSequence();changeMode('idle');return}if(paused)$('#pause').click();sequence={start:simTime};$('#playSequence').textContent='Stop sequence';changeMode('idle')};
 $('#benchmark').onclick=()=>{if(document.hidden){toast('Bring this page to the foreground to measure display FPS.');return}if(paused)$('#pause').click();benchmark={start:performance.now(),timestamps:[],cpu:[],config:{...config},resolution:[hero.width,hero.height]};$('#benchmark').textContent='Measuring…';$('#benchmark').disabled=true};
-window.studio={ready:false,set(c){const {spacing,...changes}=c;config={...config,...changes};redraw();update();return this.inspect()},setMode(m){stopSequence();changeMode(m)},generateRandom,inspect(){return {config:{...config},mode,faceFit:root.userData.faceFit,visorContained:root.userData.visorContained,eyeInk:root.userData.eyeInk,eyeColorChoice:root.userData.eyeColorChoice,iconFill:root.userData.iconFill,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,happyArches:happyEyes.filter(o=>o.visible).length,sparkles:effectGroup?.visible,sequenceRunning:!!sequence,webgl:renderer.capabilities.isWebGL2,errors:window.studioErrors}},renderAt(t){pose(t);render();return this.inspect()},lastBenchmark:null};
-function tick(now){if(document.hidden){lastTime=0;return}if(paused){lastTime=now;return}const dt=lastTime?Math.min(.05,(now-lastTime)/1000):0;lastTime=now;simTime+=dt;updateSequence();const start=performance.now();yaw+=(targetYaw-yaw)*Math.min(1,dt*12);pitch+=(targetPitch-pitch)*Math.min(1,dt*12);pose(simTime);renderIcon();copyPreview($('#sidebar'));render();const cost=performance.now()-start;
+window.studio={ready:false,set(c){const {spacing,...changes}=c;config={...config,...changes};redraw();update();return this.inspect()},setMode(m){stopSequence();changeMode(m)},generateRandom,inspect(){return {config:{...config},mode,faceFit:root.userData.faceFit,visorContained:root.userData.visorContained,eyeInk:root.userData.eyeInk,eyeColorChoice:root.userData.eyeColorChoice,iconFill:root.userData.iconFill,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,happyArches:happyEyes.filter(o=>o.visible).length,squeezedEyes:squeezedEyes.filter(o=>o.visible).length,sparkles:effectGroup?.visible,sequenceRunning:!!sequence,webgl:renderer.capabilities.isWebGL2,errors:window.studioErrors}},renderAt(t){pose(t);renderIcon();copyPreview($('#sidebar'));render();return this.inspect()},lastBenchmark:null};
+function tick(now){if(window.__BOT_STUDIO_FAMILY__&&window.__BOT_STUDIO_FAMILY__!=='bots'){lastTime=0;return}if(document.hidden){lastTime=0;return}if(paused){lastTime=now;return}if(window.__BOT_STUDIO_TICK_COUNTS__)window.__BOT_STUDIO_TICK_COUNTS__.bots++;const dt=lastTime?Math.min(.05,(now-lastTime)/1000):0;lastTime=now;simTime+=dt;updateSequence();const start=performance.now();yaw+=(targetYaw-yaw)*Math.min(1,dt*12);pitch+=(targetPitch-pitch)*Math.min(1,dt*12);pose(simTime);renderIcon();copyPreview($('#sidebar'));render();const cost=performance.now()-start;
  frames.push(now);renderTimes.push(cost);if(frames.length>240){frames.shift();renderTimes.shift()}
  if(benchmark){benchmark.timestamps.push(now);benchmark.cpu.push(cost);if(now-benchmark.start>=5000){const stamp=benchmark.timestamps,elapsed=stamp.at(-1)-stamp[0],fps=(stamp.length-1)*1000/elapsed,cpu=benchmark.cpu.reduce((a,b)=>a+b,0)/benchmark.cpu.length;window.studio.lastBenchmark={fps:Number(fps.toFixed(1)),meanRenderMs:Number(cpu.toFixed(2)),frames:stamp.length,durationMs:Math.round(elapsed),config:benchmark.config,resolution:benchmark.resolution};$('#benchmarkResult').textContent=fps.toFixed(1)+' FPS measured · '+cpu.toFixed(1)+' ms render';$('#benchmark').textContent='Run 5s check';$('#benchmark').disabled=false;benchmark=null}}
  if(now-lastStats>600){lastStats=now;const fps=frames.length>10?(frames.length-1)*1000/(frames.at(-1)-frames[0]):0;$('#fps').textContent=fps?fps.toFixed(0)+' FPS':'Measuring';$('#renderCost').textContent=(renderTimes.reduce((a,b)=>a+b,0)/Math.max(1,renderTimes.length)).toFixed(1)+' ms / frame'}
@@ -215,61 +245,393 @@ for(const item of thumbs){build(item.config);renderer.setSize(160,160,false);cam
 build(config);update();resize();refreshComparison();window.studio.ready=true;
 window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);disposeRoot();renderer.dispose()},{once:true});
 </script>
+<!-- __BOT_STUDIO_HUMANS_BUNDLE__ -->
 <script>// Runs inside the sandboxed editor. No gateway, profile, filesystem or SDK access here.
 const STUDIO_CHANNEL='__BOT_STUDIO_CHANNEL__';
-let studioConnected=false,studioSaving=false,selectedSavedId=null,remoteView={library:[],assignments:[],agents:[]},requestCounter=0;
+const H=window.__BOT_STUDIO_HUMANS__;
+window.__BOT_STUDIO_FAMILY__='bots';
+window.__BOT_STUDIO_TICK_COUNTS__={bots:0,human:0};
+let activeFamily='bots',studioConnected=false,studioSaving=false,selectedSavedId=null,remoteView={library:[],assignments:[],agents:[]},requestCounter=0;
 const rpcPending=new Map();
 function studioRequest(type,payload){return new Promise((resolve,reject)=>{if(parent===window){reject(Error('Open Bot Studio from the Hermes sidebar, not as a standalone file.'));return}const requestId=String(++requestCounter);const timer=setTimeout(()=>{rpcPending.delete(requestId);reject(Error('Bot Studio did not respond. Refresh the page and try again.'))},45000);rpcPending.set(requestId,{resolve,reject,timer});parent.postMessage({scope:'bot-studio',channel:STUDIO_CHANNEL,type,payload,requestId},'*')})}
-window.addEventListener('message',event=>{const m=event.data;if(event.source!==parent||!m||m.scope!=='bot-studio'||m.channel!==STUDIO_CHANNEL)return;if(m.type==='tick'){if(!studioSaving)tick(performance.now());return}if(m.type==='response'){const waiter=rpcPending.get(m.requestId);if(!waiter)return;clearTimeout(waiter.timer);rpcPending.delete(m.requestId);m.payload?.ok?waiter.resolve(m.payload.result):waiter.reject(Error(m.payload?.error||'Bot Studio request failed.'))}else if(m.type==='state'){setRemoteState(m.payload)}});
+
+// Humans draft and preview state (separate from Bots draft).
+let humanConfig=H.defaultHumanConfig('eli','anime');
+let humanMode='idle',humanSimTime=0,humanModeStart=0,humanLastTime=0,humanPaused=false,humanSequence=null,humanLastStepKey='';
+const reducedMq=window.matchMedia('(prefers-reduced-motion: reduce)');
+let humanReducedOverride=null;
+function isHumanReducedMotion(){return humanReducedOverride!==null?humanReducedOverride:reducedMq.matches}
+reducedMq.addEventListener('change',e=>{reducedMotion=isHumanReducedMotion();humanLastStepKey='';if(activeFamily==='human'){renderHumanFrame(true);refreshHumanComparison()}else{pose(simTime);staticPreviews()}});
+
+const humanPixelHero=$('#humanPixelHero'),humanTile34Px=$('#humanTile34Px'),humanTile64Px=$('#humanTile64Px'),humanTile34bPx=$('#humanTile34bPx');
+const humanSvgHost=$('#humanSvgHost'),humanTile34Svg=$('#humanTile34Svg'),humanTile64Svg=$('#humanTile64Svg'),humanTile34bSvg=$('#humanTile34bSvg');
+function humanRng(){const n=new Uint32Array(1);crypto.getRandomValues(n);return n[0]/4294967296}
+function humanStyleLabel(sid){return H.STYLES_BY_ID[sid]?.label||sid}
+function humanPresetLabel(pid){return H.PRESETS[pid]?.label||pid}
+function humanPersonLabel(pid){return H.PEOPLE_BY_ID[pid]?.name||pid}
+function humanFpsText(sid){return sid==='pixel'?'12 fps PNG (pixel art)':'60 fps WebP'}
+
+function drawPixelCopy(src,dst){const c=dst.getContext('2d');c.clearRect(0,0,dst.width,dst.height);c.imageSmoothingEnabled=false;c.drawImage(src,0,0,dst.width,dst.height)}
+function renderHumanVisuals(cfg,A){
+ const isPixel=cfg.style==='pixel';
+ humanSvgHost.hidden=isPixel;humanPixelHero.hidden=!isPixel;
+ humanTile34Svg.hidden=isPixel;humanTile34Px.hidden=!isPixel;
+ humanTile64Svg.hidden=isPixel;humanTile64Px.hidden=!isPixel;
+ humanTile34bSvg.hidden=isPixel;humanTile34bPx.hidden=!isPixel;
+ if(isPixel){
+  H.renderPixel64(cfg.person,cfg,A,humanPixelHero.getContext('2d'));
+  drawPixelCopy(humanPixelHero,humanTile34Px);
+  drawPixelCopy(humanPixelHero,humanTile64Px);
+  drawPixelCopy(humanPixelHero,humanTile34bPx);
+ }else{
+  humanSvgHost.innerHTML=H.svgPortrait(cfg.person,cfg.style,cfg,A,{uid:'hh'});
+  humanTile34Svg.innerHTML=H.svgPortrait(cfg.person,cfg.style,cfg,A,{uid:'ht34'});
+  humanTile64Svg.innerHTML=H.svgPortrait(cfg.person,cfg.style,cfg,A,{uid:'ht64'});
+  humanTile34bSvg.innerHTML=H.svgPortrait(cfg.person,cfg.style,cfg,A,{uid:'ht34b'});
+ }
+}
+
+function renderHumanFrame(force=false){
+ const isPixel=humanConfig.style==='pixel';
+ const rm=isHumanReducedMotion();
+ let t=humanSimTime,age=Math.max(0,humanSimTime-humanModeStart);
+ if(isPixel&&!rm){
+  t=Math.floor(t*12)/12;
+  age=Math.floor(age*12)/12;
+ }
+ const stepKey=rm?('r:'+humanMode):isPixel?('p:'+humanMode+':'+Math.round(t*12)+':'+Math.round(age*12)):'';
+ if(!force&&stepKey&&stepKey===humanLastStepKey)return;
+ humanLastStepKey=stepKey;
+ const A=H.anim(humanMode,rm?0:age,rm?0:t,rm);
+ renderHumanVisuals(humanConfig,A);
+}
+
+function refreshHumanComparison(){
+ const isPixel=humanConfig.style==='pixel';
+ const rm=isHumanReducedMotion();
+ const sampleTimes={idle:0,thinking:0.5,happy:0.35,frustrated:0.45};
+ for(const box of document.querySelectorAll('[data-hcompare]')){
+  const m=box.dataset.hcompare;
+  const st=sampleTimes[m]||0;
+  const A=H.anim(m,rm?0:st,rm?0:st,rm);
+  if(isPixel){
+   let cv=box.querySelector('canvas');
+   if(!cv){box.replaceChildren();cv=document.createElement('canvas');cv.width=64;cv.height=64;cv.className='pixelated';box.append(cv)}
+   H.renderPixel64(humanConfig.person,humanConfig,A,cv.getContext('2d'));
+  }else{
+   box.innerHTML=H.svgPortrait(humanConfig.person,humanConfig.style,humanConfig,A,{uid:'hc_'+m+'_'})
+  }
+ }
+}
+
+function stopHumanSequence(){humanSequence=null;$('#humanPlaySequence').textContent='Play sequence'}
+function changeHumanMode(next){humanMode=next;humanModeStart=humanSimTime;humanLastStepKey='';updateHumanUi();renderHumanFrame(true)}
+function updateHumanSequence(){
+ if(!humanSequence)return;
+ const elapsed=humanSimTime-humanSequence.start;
+ const next=elapsed<1.2?'idle':elapsed<3.4?'thinking':elapsed<5?'happy':elapsed<5.8?'idle':elapsed<7.8?'thinking':elapsed<9.3?'frustrated':'idle';
+ if(next!==humanMode)changeHumanMode(next);
+ if(elapsed>=9.3){stopHumanSequence();updateHumanUi()}
+}
+
+function humanTick(now){
+ if(activeFamily!=='human'){humanLastTime=0;return}
+ if(document.hidden){humanLastTime=0;return}
+ if(humanPaused){humanLastTime=now;return}
+ window.__BOT_STUDIO_TICK_COUNTS__.human++;
+ const dt=humanLastTime?Math.min(.05,(now-humanLastTime)/1000):0;
+ humanLastTime=now;
+ humanSimTime+=dt;
+ updateHumanSequence();
+ renderHumanFrame(false);
+}
+
+function buildHumanChoiceButtons(sel,options,onPick){
+ const el=$(sel);el.replaceChildren();
+ for(const [value,label]of options){
+  const b=document.createElement('button');b.type='button';b.dataset.value=value;b.textContent=label;
+  b.onclick=()=>onPick(value);
+  el.append(b);
+ }
+}
+function buildHumanSwatches(sel,colors,onPick){
+ const el=$(sel);el.replaceChildren();
+ for(const color of colors){
+  const b=document.createElement('button');b.type='button';b.className='swatch';b.style.setProperty('--c',color);b.dataset.value=color;b.setAttribute('aria-label',color);
+  b.onclick=()=>onPick(color);
+  el.append(b);
+ }
+}
+function applyHumanField(key,value){
+ humanConfig=H.updateHumanField(humanConfig,key,value);
+ humanLastStepKey='';
+ updateHumanUi();
+ renderHumanFrame(true);
+ refreshHumanComparison();
+ refreshApplyState();
+}
+function setHumanHexColor(key,inputId,pickerId,value){
+ if(!/^#[0-9a-f]{6}$/i.test(value)){$(inputId).setAttribute('aria-invalid','true');return false}
+ $(inputId).removeAttribute('aria-invalid');
+ const low=value.toLowerCase();
+ $(pickerId).value=low;
+ $(inputId).value=low;
+ applyHumanField(key,low);
+ return true;
+}
+
+// Populate Humans inspector controls
+buildHumanChoiceButtons('#hPerson',H.PEOPLE.map(p=>[p.id,p.name]),personId=>{
+ const next=H.defaultHumanConfig(personId,humanConfig.style);
+ humanConfig=next;
+ $('#humanPresetName').value=humanConfig.name;
+ selectedSavedId=null;$('#confirmAssignment').hidden=true;
+ humanLastStepKey='';
+ updateHumanUi();renderHumanFrame(true);refreshHumanComparison();refreshApplyState();
+});
+buildHumanChoiceButtons('#hStyle',H.STYLES.map(s=>[s.id,s.label]),styleId=>{
+ applyHumanField('style',styleId);
+});
+buildHumanChoiceButtons('#hOutfit',H.OPTIONS.outfit,v=>applyHumanField('outfit',v));
+buildHumanChoiceButtons('#hExpression',H.OPTIONS.expression,v=>applyHumanField('expression',v));
+buildHumanChoiceButtons('#hGlasses',H.OPTIONS.glasses,v=>applyHumanField('glasses',v));
+buildHumanChoiceButtons('#hFrame',H.OPTIONS.frame,v=>applyHumanField('frame',v));
+buildHumanChoiceButtons('#hFacial',H.OPTIONS.facial,v=>applyHumanField('facial',v));
+buildHumanChoiceButtons('#hEarrings',H.OPTIONS.earrings,v=>applyHumanField('earrings',v));
+buildHumanChoiceButtons('#hHeadphones',H.OPTIONS.headphones,v=>applyHumanField('headphones',v));
+buildHumanSwatches('#hOutfitColors',H.OUTFIT_COLORS,v=>applyHumanField('outfitColor',v));
+buildHumanSwatches('#hAccentColors',H.ACCENTS,v=>applyHumanField('accent',v));
+$('#hOutfitColorPicker').oninput=e=>setHumanHexColor('outfitColor','#hOutfitColorHex','#hOutfitColorPicker',e.target.value);
+$('#hOutfitColorHex').onchange=e=>{if(!setHumanHexColor('outfitColor','#hOutfitColorHex','#hOutfitColorPicker',e.target.value))toast('Enter a six-digit HEX color, for example #2b2f36.')};
+$('#hAccentColorPicker').oninput=e=>setHumanHexColor('accent','#hAccentColorHex','#hAccentColorPicker',e.target.value);
+$('#hAccentColorHex').onchange=e=>{if(!setHumanHexColor('accent','#hAccentColorHex','#hAccentColorPicker',e.target.value))toast('Enter a six-digit HEX color, for example #3ecf8e.')};
+
+// Personality presets
+const presetsEl=$('#humanPresets');presetsEl.replaceChildren();
+for(const [pid,pr]of Object.entries(H.PRESETS)){
+ const b=document.createElement('button');b.type='button';b.className='human-preset-btn';b.dataset.preset=pid;
+ const title=document.createElement('span');title.textContent=pr.label;
+ const sub=document.createElement('small');sub.textContent=pr.outfit;
+ b.append(title,sub);
+ b.onclick=()=>{
+  const wasDefault=!humanConfig.name||humanConfig.name===H.humanDefaultName(humanConfig.person,humanConfig.preset);
+  humanConfig=H.applyHumanPreset(humanConfig,pid);
+  if(wasDefault){humanConfig.name=H.humanDefaultName(humanConfig.person,pid);$('#humanPresetName').value=humanConfig.name}
+  humanLastStepKey='';updateHumanUi();renderHumanFrame(true);refreshHumanComparison();refreshApplyState();
+ };
+ presetsEl.append(b);
+}
+
+$('#humanPresetName').addEventListener('input',e=>{humanConfig.name=e.target.value;refreshApplyState()});
+$('#humanModes').onclick=e=>{if(e.target.dataset.hmode){stopHumanSequence();changeHumanMode(e.target.dataset.hmode)}};
+$('#humanReplay').onclick=()=>{stopHumanSequence();humanModeStart=humanSimTime;humanLastStepKey='';if(humanPaused){humanPaused=false;$('#humanPause').textContent='Pause';$('#humanPause').setAttribute('aria-pressed','false')}renderHumanFrame(true)};
+$('#humanPlaySequence').onclick=()=>{if(humanSequence){stopHumanSequence();changeHumanMode('idle');return}if(humanPaused){humanPaused=false;$('#humanPause').textContent='Pause';$('#humanPause').setAttribute('aria-pressed','false')}humanSequence={start:humanSimTime};$('#humanPlaySequence').textContent='Stop sequence';changeHumanMode('idle')};
+$('#humanPause').onclick=()=>{humanPaused=!humanPaused;$('#humanPause').textContent=humanPaused?'Play':'Pause';$('#humanPause').setAttribute('aria-pressed',String(humanPaused));humanLastTime=0};
+$('#humanRandom').onclick=()=>{
+ stopHumanSequence();
+ humanConfig=H.randomizeHumanConfig(humanConfig,humanRng);
+ $('#humanPresetName').value=humanConfig.name;
+ selectedSavedId=null;$('#confirmAssignment').hidden=true;
+ humanMode='idle';humanModeStart=humanSimTime;humanLastStepKey='';
+ updateHumanUi();renderHumanFrame(true);refreshHumanComparison();refreshApplyState();
+};
+
+function updateHumanUi(){
+ humanConfig.edited=H.isHumanPresetEdited(humanConfig);
+ const maps=[['#hPerson','person'],['#hStyle','style'],['#hOutfit','outfit'],['#hExpression','expression'],['#hGlasses','glasses'],['#hFrame','frame'],['#hFacial','facial'],['#hEarrings','earrings'],['#hHeadphones','headphones']];
+ for(const [sel,key]of maps){
+  for(const b of $(sel).children){
+   const on=b.dataset.value===humanConfig[key];
+   b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
+  }
+ }
+ for(const b of $('#hOutfitColors').children)b.classList.toggle('active',b.dataset.value===humanConfig.outfitColor);
+ for(const b of $('#hAccentColors').children)b.classList.toggle('active',b.dataset.value===humanConfig.accent);
+ $('#hOutfitColorPicker').value=humanConfig.outfitColor;$('#hOutfitColorHex').value=humanConfig.outfitColor;$('#hOutfitColorHex').removeAttribute('aria-invalid');
+ $('#hAccentColorPicker').value=humanConfig.accent;$('#hAccentColorHex').value=humanConfig.accent;$('#hAccentColorHex').removeAttribute('aria-invalid');
+ $('#hFrameField').classList.toggle('h-field-disabled',humanConfig.glasses==='none');
+ for(const b of $('#humanPresets').children){
+  const on=b.dataset.preset===humanConfig.preset;
+  b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
+ }
+ $('#humanPresetState').textContent='Preset: '+humanPresetLabel(humanConfig.preset)+(humanConfig.edited?' (edited)':'');
+ for(const b of document.querySelectorAll('[data-hmode]'))b.classList.toggle('active',b.dataset.hmode===humanMode);
+ const summary=humanPersonLabel(humanConfig.person)+' / '+humanStyleLabel(humanConfig.style)+' / '+humanPresetLabel(humanConfig.preset)+(humanConfig.edited?' (edited)':'');
+ $('#humanSummary').textContent=summary;
+ $('#humanDesignTitle').textContent=summary;
+ $('#humanFpsBadge').textContent=humanFpsText(humanConfig.style);
+ $('#humanSampleStatus').textContent=humanMode[0].toUpperCase()+humanMode.slice(1)+' · preview only';
+}
+
+function setActiveFamily(next){
+ const target=next==='human'?'human':'bots';
+ if(activeFamily===target)return;
+ if(activeFamily==='bots'){stopSequence();lastTime=0}else{stopHumanSequence();humanLastTime=0}
+ activeFamily=target;
+ window.__BOT_STUDIO_FAMILY__=target;
+ $('#tabBots').classList.toggle('active',target==='bots');
+ $('#tabBots').setAttribute('aria-selected',String(target==='bots'));
+ $('#tabHumans').classList.toggle('active',target==='human');
+ $('#tabHumans').setAttribute('aria-selected',String(target==='human'));
+ $('#workspaceBots').hidden=target!=='bots';
+ $('#workspaceHumans').hidden=target!=='human';
+ $('#confirmAssignment').hidden=true;
+ if(target==='human'){
+  humanLastTime=0;humanLastStepKey='';
+  updateHumanUi();renderHumanFrame(true);refreshHumanComparison();
+ }else{
+  lastTime=0;resize();pose(simTime);staticPreviews();update();
+ }
+ refreshApplyState();
+}
+$('#tabBots').onclick=()=>setActiveFamily('bots');
+$('#tabHumans').onclick=()=>setActiveFamily('human');
+
+window.addEventListener('message',event=>{const m=event.data;if(event.source!==parent||!m||m.scope!=='bot-studio'||m.channel!==STUDIO_CHANNEL)return;if(m.type==='tick'){if(!studioSaving){if(activeFamily==='human')humanTick(performance.now());else tick(performance.now())}return}if(m.type==='response'){const waiter=rpcPending.get(m.requestId);if(!waiter)return;clearTimeout(waiter.timer);rpcPending.delete(m.requestId);m.payload?.ok?waiter.resolve(m.payload.result):waiter.reject(Error(m.payload?.error||'Bot Studio request failed.'))}else if(m.type==='state'){setRemoteState(m.payload)}});
+
 const configKeys=['name','shape','material','color','eyes','eyeColor','antenna'];
-function sameCharacter(a,b){return !!a&&!!b&&configKeys.every(k=>a[k]===b[k])}
+const humanConfigKeys=['family','name','person','style','preset','edited','outfit','outfitColor','expression','glasses','frame','facial','earrings','headphones','accent'];
+function isHumanConfig(c){return !!c&&c.family==='human'}
+function currentDraftConfig(){
+ if(activeFamily==='human')return H.sanitizeHumanConfig({...humanConfig,name:$('#humanPresetName').value.trim()||humanConfig.name||'Untitled character'});
+ return {...config,name:$('#presetName').value.trim()||config.name||'Untitled character'};
+}
+function sameCharacter(a,b){
+ if(!a||!b)return false;
+ if(isHumanConfig(a)||isHumanConfig(b)){
+  if(!isHumanConfig(a)||!isHumanConfig(b))return false;
+  return humanConfigKeys.every(k=>a[k]===b[k]);
+ }
+ return configKeys.every(k=>a[k]===b[k]);
+}
 function selectedOwner(){const raw=$('#agent').value;return remoteView.agents.find(a=>JSON.stringify([a.connectionId,a.profile])===raw)}
 function ownerLabel(a){return (a.label||a.profile)+' · '+(a.connectionLabel||a.connectionId)}
 function currentAssignment(){const owner=selectedOwner();return owner&&remoteView.assignments.find(a=>a.owner.connectionId===owner.connectionId&&a.owner.profile===owner.profile)}
 function refreshApplyState(){
- const entry=remoteView.library.find(e=>e.id===selectedSavedId),match=sameCharacter(entry?.config,config),owner=selectedOwner();
+ const entry=remoteView.library.find(e=>e.id===selectedSavedId),match=sameCharacter(entry?.config,currentDraftConfig()),owner=selectedOwner();
  $('#apply').disabled=!studioConnected||studioSaving||!owner||!match;
  $('#restore').disabled=!studioConnected||studioSaving||!currentAssignment();
  $('#save').disabled=!studioConnected||studioSaving;
- $('#assignmentHint').textContent=!studioConnected?'Waiting for Hermes…':!entry||!match?'Save this combination to the library before applying it.':!owner?'Choose an agent. Nothing is applied automatically.':'Ready to apply '+entry.name+' to '+ownerLabel(owner)+'.';
+ $('#assignmentHint').textContent=!studioConnected?'Waiting for Hermes...':!entry||!match?'Save this combination to the library before applying it.':!owner?'Choose an agent. Nothing is applied automatically.':'Ready to apply '+entry.name+' to '+ownerLabel(owner)+'.';
  const assignment=currentAssignment();$('#currentAssignment').textContent=assignment?'Assigned: '+(remoteView.library.find(e=>e.id===assignment.assetId)?.name||'Saved character'):'No Bot Studio assignment for this agent.';
  $('#libraryCount').textContent=remoteView.library.length+' saved · stored locally';
 }
+function familyBadgeText(entry){
+ if(isHumanConfig(entry?.config))return 'Human · '+humanStyleLabel(entry.config.style);
+ return 'Bot';
+}
 function setRemoteState(view){remoteView=view;library=view.library;
- const previous=$('#agent').value;$('#agent').replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent='Choose an agent…';$('#agent').append(empty);
+ const previous=$('#agent').value;$('#agent').replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent='Choose an agent...';$('#agent').append(empty);
  for(const owner of view.agents){const option=document.createElement('option');option.value=JSON.stringify([owner.connectionId,owner.profile]);option.textContent=ownerLabel(owner);$('#agent').append(option)}$('#agent').value=previous;
  $('#library').replaceChildren();if(!view.library.length){const empty=document.createElement('span');empty.className='empty';empty.textContent='Save a character. It will still be here after you close Hermes.';$('#library').append(empty)}
- for(const entry of view.library){const button=document.createElement('button');button.className='saved';button.classList.toggle('active',entry.id===selectedSavedId);const image=document.createElement('img');image.width=image.height=34;image.src=entry.poster;image.alt='';const label=document.createElement('span');label.textContent=entry.name;button.append(image,label);button.onclick=()=>{if(studioSaving)return;selectedSavedId=entry.id;config={...entry.config};$('#presetName').value=config.name;stopSequence();mode='idle';modeStart=simTime;redraw();update();setRemoteState(remoteView)};$('#library').append(button)}
+ for(const entry of view.library){
+  const button=document.createElement('button');button.className='saved';button.dataset.id=entry.id;button.classList.toggle('active',entry.id===selectedSavedId);
+  const image=document.createElement('img');image.width=image.height=34;image.src=entry.poster;image.alt='';
+  if(entry.config?.style==='pixel')image.className='pixelated';
+  const meta=document.createElement('span');meta.className='saved-meta';
+  const label=document.createElement('span');label.textContent=entry.name;
+  const tag=document.createElement('span');tag.className='fam-tag';tag.textContent=familyBadgeText(entry);
+  meta.append(label,tag);
+  button.append(image,meta);
+  button.onclick=()=>{
+   if(studioSaving)return;
+   selectedSavedId=entry.id;
+   if(isHumanConfig(entry.config)){
+    humanConfig={...entry.config};
+    $('#humanPresetName').value=humanConfig.name;
+    stopHumanSequence();humanMode='idle';humanModeStart=humanSimTime;humanLastStepKey='';
+    if(activeFamily!=='human')setActiveFamily('human');else{updateHumanUi();renderHumanFrame(true);refreshHumanComparison()}
+   }else{
+    config={...entry.config};
+    $('#presetName').value=config.name;
+    stopSequence();mode='idle';modeStart=simTime;
+    if(activeFamily!=='bots')setActiveFamily('bots');
+    redraw();update();
+   }
+   setRemoteState(remoteView);
+  };
+  $('#library').append(button);
+ }
  refreshApplyState();
 }
 const updateOriginal=update;update=function(){updateOriginal();refreshApplyState()};
 $('#presetName').addEventListener('input',refreshApplyState);
-$('#agent').onchange=()=>{$('#sampleName').textContent=selectedOwner()?.label||selectedOwner()?.profile||'Selected agent';$('#confirmAssignment').hidden=true;refreshApplyState()};
+$('#agent').onchange=()=>{const nm=selectedOwner()?.label||selectedOwner()?.profile||'Selected agent';$('#sampleName').textContent=nm;$('#humanSampleName').textContent=nm;$('#confirmAssignment').hidden=true;refreshApplyState()};
 $('#refreshAgents').onclick=async()=>{try{setRemoteState(await studioRequest('refresh'));toast('Agent list refreshed.')}catch(e){toast(e.message)}};
 function rememberPose(){return {position:root.position.clone(),scale:root.scale.clone(),rotation:root.rotation.clone(),eyes:eyeGroups.map(e=>({position:e.position.clone(),scale:e.scale.clone()})),dots:dotMeshes.map(d=>({position:d.position.clone(),opacity:d.material.opacity})),antenna:antenna?{rotation:antenna.rotation.clone(),scale:antenna.scale.clone()}:null}}
 function closeLoop(first,w){root.position.lerp(first.position,w);root.scale.lerp(first.scale,w);for(const axis of ['x','y','z'])root.rotation[axis]+=(first.rotation[axis]-root.rotation[axis])*w;for(const [i,eye]of eyeGroups.entries()){eye.position.lerp(first.eyes[i].position,w);eye.scale.lerp(first.eyes[i].scale,w)}for(const [i,dot]of dotMeshes.entries()){dot.position.lerp(first.dots[i].position,w);dot.material.opacity+=(first.dots[i].opacity-dot.material.opacity)*w}if(antenna&&first.antenna){antenna.scale.lerp(first.antenna.scale,w);antenna.rotation.z+=(first.antenna.rotation.z-antenna.rotation.z)*w}}
 async function bakeCharacter(){
- const saved={mode,modeStart,simTime,paused,yaw,pitch,targetYaw,targetPitch};stopSequence();paused=true;yaw=pitch=targetYaw=targetPitch=0;const states={},posterCanvas=document.createElement('canvas');posterCanvas.width=posterCanvas.height=64;let poster;
- const plan=[['idle',180],['thinking',120],['happy',96]],total=plan.reduce((n,p)=>n+p[1],0);let done=0;
- try{for(const [state,count]of plan){const atlas=document.createElement('canvas');atlas.width=12*64;atlas.height=Math.ceil(count/12)*64;const drawing=atlas.getContext('2d');mode=state;modeStart=0;let first;
+ const saved={mode,modeStart,simTime,paused,yaw,pitch,targetYaw,targetPitch,reducedMotion};stopSequence();paused=true;reducedMotion=false;yaw=pitch=targetYaw=targetPitch=0;const states={},posterCanvas=document.createElement('canvas');posterCanvas.width=posterCanvas.height=64;let poster;
+ const plan=[['idle',180],['thinking',120],['happy',96],['frustrated',91]],total=plan.reduce((n,p)=>n+p[1],0);let done=0;
+ try{for(const [state,count]of plan){const loops=state==='idle'||state==='thinking';const atlas=document.createElement('canvas');atlas.width=12*64;atlas.height=Math.ceil(count/12)*64;const drawing=atlas.getContext('2d');mode=state;modeStart=0;let first;
   for(let i=0;i<count;i++){
-   const phase=i/(count-1),t=state==='idle'?phase*4.7:state==='thinking'?phase*Math.PI*4/5.8:i/60;pose(t);if(i===0)first=rememberPose();if(state!=='happy'&&phase>.88){const f=(phase-.88)/.12,w=f*f*(3-2*f);closeLoop(first,w)}renderIcon();drawing.drawImage(iconCache,0,0,160,160,(i%12)*64,Math.floor(i/12)*64,64,64);
+   if(state==='frustrated'&&i===count-1){reducedMotion=true;pose(0);reducedMotion=false;}else{const phase=i/(count-1),t=state==='idle'?phase*4.7:state==='thinking'?phase*Math.PI*4/5.8:i/60;pose(t);if(i===0)first=rememberPose();if(loops&&phase>.88){const f=(phase-.88)/.12,w=f*f*(3-2*f);closeLoop(first,w)}}renderIcon();drawing.drawImage(iconCache,0,0,160,160,(i%12)*64,Math.floor(i/12)*64,64,64);
    if(state==='idle'&&i===0){posterCanvas.getContext('2d').drawImage(iconCache,0,0,64,64);poster=posterCanvas.toDataURL('image/png')}
    done++;if(i%8===0){$('#saveProgress').textContent='Rendering animation '+Math.round(done/total*100)+'%';await new Promise(resolve=>{const channel=new MessageChannel();channel.port1.onmessage=()=>{channel.port1.close();channel.port2.close();resolve()};channel.port2.postMessage(0)})}
   }
-  const url=atlas.toDataURL('image/webp',.92);if(!url.startsWith('data:image/webp;base64,'))throw Error('This browser could not export WebP sprites.');states[state]={url,frames:count,columns:12,cell:64,fps:60,loop:state!=='happy'};atlas.width=atlas.height=1;
+  const url=atlas.toDataURL('image/webp',.92);if(!url.startsWith('data:image/webp;base64,'))throw Error('This browser could not export WebP sprites.');const spec={url,frames:count,columns:12,cell:64,fps:60,loop:loops};if(state==='frustrated')spec.reducedFrame=count-1;states[state]=spec;atlas.width=atlas.height=1;
  }
  return {config:{...config,name:$('#presetName').value.trim()||'Untitled character'},poster,states};
- }finally{mode=saved.mode;modeStart=saved.modeStart;simTime=saved.simTime;paused=saved.paused;yaw=saved.yaw;pitch=saved.pitch;targetYaw=saved.targetYaw;targetPitch=saved.targetPitch;$('#pause').textContent=paused?'Play':'Pause';pose(simTime);staticPreviews();update();lastTime=0;frames=[];}
+ }finally{mode=saved.mode;modeStart=saved.modeStart;simTime=saved.simTime;paused=saved.paused;reducedMotion=saved.reducedMotion;yaw=saved.yaw;pitch=saved.pitch;targetYaw=saved.targetYaw;targetPitch=saved.targetPitch;$('#pause').textContent=paused?'Play':'Pause';pose(simTime);staticPreviews();update();lastTime=0;frames=[];}
 }
-$('#save').onclick=async()=>{if(studioSaving||!studioConnected)return;studioSaving=true;$('#saveOverlay').hidden=false;refreshApplyState();try{const payload=await bakeCharacter();$('#saveProgress').textContent='Saving and verifying your library…';const entry=await studioRequest('save',payload);selectedSavedId=entry.id;config={...entry.config};$('#presetName').value=config.name;setRemoteState(await studioRequest('hello'));toast('Saved. No agent avatar was changed.')}catch(e){toast('Could not save: '+e.message)}finally{studioSaving=false;$('#saveOverlay').hidden=true;refreshApplyState()}};
+async function bakeActiveHuman(){
+ const draft=currentDraftConfig();
+ let metrics=null;
+ const baked=await H.bakeHumanCharacter(draft,{
+  onProgress:percent=>{$('#saveProgress').textContent=H.formatHumanBakeProgress(percent)},
+  onMetrics:m=>{metrics=m}
+ });
+ window.humanStudio.lastBakeMetrics=metrics;
+ return {config:baked.config,poster:baked.poster,states:baked.states};
+}
+$('#save').onclick=async()=>{if(studioSaving||!studioConnected)return;studioSaving=true;$('#saveOverlay').hidden=false;refreshApplyState();try{const payload=activeFamily==='human'?await bakeActiveHuman():await bakeCharacter();$('#saveProgress').textContent='Saving and verifying your library...';const entry=await studioRequest('save',payload);selectedSavedId=entry.id;if(isHumanConfig(entry.config)){humanConfig={...entry.config};$('#humanPresetName').value=humanConfig.name;updateHumanUi();renderHumanFrame(true);refreshHumanComparison()}else{config={...entry.config};$('#presetName').value=config.name}setRemoteState(await studioRequest('hello'));toast('Saved. No agent avatar was changed.')}catch(e){toast('Could not save: '+e.message)}finally{studioSaving=false;$('#saveOverlay').hidden=true;refreshApplyState()}};
 let pendingAssignment=null;
-$('#apply').onclick=()=>{const owner=selectedOwner(),entry=remoteView.library.find(e=>e.id===selectedSavedId);if(!owner||!entry||!sameCharacter(entry.config,config))return;pendingAssignment={type:'apply',owner,assetId:entry.id};$('#confirmText').textContent='Apply '+entry.name+' to '+ownerLabel(owner)+'? The previous avatar will be saved for Restore.';$('#confirmAction').textContent='Confirm Apply';$('#confirmAssignment').hidden=false};
+$('#apply').onclick=()=>{const owner=selectedOwner(),entry=remoteView.library.find(e=>e.id===selectedSavedId);if(!owner||!entry||!sameCharacter(entry.config,currentDraftConfig()))return;pendingAssignment={type:'apply',owner,assetId:entry.id};$('#confirmText').textContent='Apply '+entry.name+' to '+ownerLabel(owner)+'? The previous avatar will be saved for Restore.';$('#confirmAction').textContent='Confirm Apply';$('#confirmAssignment').hidden=false};
 $('#restore').onclick=()=>{const owner=selectedOwner();if(!owner||!currentAssignment())return;pendingAssignment={type:'restore',owner};$('#confirmText').textContent='Restore the previous avatar for '+ownerLabel(owner)+'?';$('#confirmAction').textContent='Confirm Restore';$('#confirmAssignment').hidden=false};
 $('#cancelAssignment').onclick=()=>{pendingAssignment=null;$('#confirmAssignment').hidden=true};
 $('#confirmAction').onclick=async()=>{const action=pendingAssignment;if(!action)return;pendingAssignment=null;$('#confirmAssignment').hidden=true;studioSaving=true;refreshApplyState();try{await studioRequest(action.type,action.type==='apply'?{assetId:action.assetId,owner:action.owner}:{owner:action.owner});setRemoteState(await studioRequest('hello'));toast(action.type==='apply'?'Applied to '+ownerLabel(action.owner)+'.':'Previous avatar restored.')}catch(e){toast('No completed change: '+e.message)}finally{studioSaving=false;refreshApplyState()}};
 $('#generateRandom').addEventListener('click',()=>{selectedSavedId=null;$('#confirmAssignment').hidden=true;refreshApplyState()});
-window.botStudioExport=bakeCharacter;
+window.botStudioExport=()=>activeFamily==='human'?bakeActiveHuman():bakeCharacter();
+window.humanStudio={
+ setFamily:setActiveFamily,
+ getFamily:()=>activeFamily,
+ setConfig(patch){
+  humanConfig={...humanConfig,...patch,family:'human'};
+  humanConfig.edited=H.isHumanPresetEdited(humanConfig);
+  $('#humanPresetName').value=humanConfig.name;
+  humanLastStepKey='';updateHumanUi();renderHumanFrame(true);refreshHumanComparison();refreshApplyState();
+  return this.inspect();
+ },
+ setPerson(personId,styleId){
+  humanConfig=H.defaultHumanConfig(personId,styleId||humanConfig.style);
+  $('#humanPresetName').value=humanConfig.name;
+  humanLastStepKey='';updateHumanUi();renderHumanFrame(true);refreshHumanComparison();refreshApplyState();
+  return this.inspect();
+ },
+ setStyle(styleId){return this.setConfig({style:styleId})},
+ setPreset(presetId){
+  humanConfig=H.applyHumanPreset(humanConfig,presetId);
+  humanConfig.name=H.humanDefaultName(humanConfig.person,presetId);
+  $('#humanPresetName').value=humanConfig.name;
+  humanLastStepKey='';updateHumanUi();renderHumanFrame(true);refreshHumanComparison();refreshApplyState();
+  return this.inspect();
+ },
+ setMode(m){stopHumanSequence();changeHumanMode(m);return this.inspect()},
+ setReducedMotion(flag){humanReducedOverride=(flag===null||flag===undefined)?null:!!flag;reducedMotion=isHumanReducedMotion();humanLastStepKey='';renderHumanFrame(true);refreshHumanComparison();return this.inspect()},
+ renderAt(m,age,t,reduced){
+  const modeUse=m||humanMode;
+  const r=reduced!==undefined?!!reduced:isHumanReducedMotion();
+  const aVal=age!==undefined?age:0;
+  const tVal=t!==undefined?t:aVal;
+  const A=H.anim(modeUse,r?0:aVal,r?0:tVal,r);
+  renderHumanVisuals(humanConfig,A);
+  return {mode:modeUse,anim:A,config:{...humanConfig},reduced:r};
+ },
+ bake:()=>H.bakeHumanCharacter(currentDraftConfig()),
+ lastBakeMetrics:null,
+ inspect(){return {family:activeFamily,config:{...humanConfig},mode:humanMode,reducedMotion:isHumanReducedMotion(),ticks:{...window.__BOT_STUDIO_TICK_COUNTS__},errors:[...window.studioErrors],selectedSavedId,libraryCount:remoteView.library.length}}
+};
+updateHumanUi();
 refreshApplyState();
 studioRequest('hello').then(view=>{studioConnected=true;setRemoteState(view);$('.badge').textContent='BOT STUDIO';$('#connectionState').textContent='Connected · your library is saved locally';}).catch(e=>{$('#connectionState').textContent=e.message;toast(e.message)});
 </script></body></html>
